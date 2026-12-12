@@ -36,4 +36,16 @@
 
 ## Option C: Instant Browser Preview (No Power BI Desktop Required)
 
-Open `dashboard_preview/index.html` directly in Chrome, Edge, or Firefox to interact with live slicers, rule precision/recall comparisons, hourly midnight heat-profiles, and the filterable flagged-transaction investigation grid.
+Open `dashboard_preview/index.html` directly in Chrome, Edge, or Firefox (or deploy via Netlify using `netlify.toml`) to interact with live slicers, rule precision/recall comparisons, hourly midnight heat-profiles, the filterable flagged-transaction investigation grid, and one-click **PDF / CSV / JSON** exports.
+
+---
+
+## Option D: Export Power BI Dashboard, Graphs & Data as PDF / CSV
+
+1. **From Power BI Desktop (`.pbip` / `.pbix`)**:
+   - **Full Multi-Page Dashboard PDF**: `File -> Export -> Export to PDF` (exports all 3 report pages with current slicer states and charts).
+   - **Visual / Table Data Export (`.csv`)**: Hover over any table or chart -> click **`...` (More options) -> Export data**.
+2. **From the Web Dashboard (`dashboard_preview/index.html`)**:
+   - Click **Export Filtered Dashboard & Graphs (PDF)** to generate a multi-section landscape PDF of your active sliced KPIs, SVG graphs, Rule Confusion Matrix, Data Quality funnel, and flagged transactions.
+   - Click **Download Executive Report (PDF)** to download the pre-built multi-page report at `reports/Credit_Card_Fraud_Executive_Report.pdf` (generated via `python python/build_pdf_report.py`).
+   - Click **Export Filtered Data (CSV)**, **Export Rule Matrix (CSV)**, or **Export Slice Telemetry (JSON)** to export filtered records directly.

@@ -195,6 +195,50 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .modal-item { background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); }
   .modal-item span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
   svg text { font-family: "Segoe UI", sans-serif; }
+  .export-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .export-bar-title { font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+  .export-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-export {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-export.pdf { background: #e11d48; }
+  .btn-export.teal { background: #0f766e; }
+  .btn-export.blue { background: #0284c7; }
+  .btn-export:hover { opacity: 0.92; }
+  .print-banner { display: none; margin-bottom: 12px; padding: 10px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; color: #334155; }
+  @media print {
+    @page { size: landscape; margin: 10mm; }
+    body { background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header { box-shadow: none; padding: 10px 16px; }
+    .tabs, .slicers, .export-bar, .pagination, #searchBox, .modal-backdrop { display: none !important; }
+    .print-banner { display: block !important; }
+    #tab-overview, #tab-flagged, #tab-dq { display: block !important; }
+    .card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; box-shadow: none; }
+    .table-wrap { max-height: none !important; overflow: visible !important; }
+  }
 </style>
 </head>
 <body>
@@ -254,6 +298,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </select>
     </div>
   </section>
+
+  <section class="export-bar">
+    <div class="export-bar-title">Export Power BI Data, Graphs &amp; Reports</div>
+    <div class="export-actions">
+      <button class="btn-export pdf" onclick="exportDashboardPDF()">Export Filtered Dashboard &amp; Graphs (PDF)</button>
+      <a class="btn-export blue" href="../reports/Credit_Card_Fraud_Executive_Report.pdf" download="Credit_Card_Fraud_Executive_Report.pdf" target="_blank">Download Executive Report (PDF)</a>
+      <button class="btn-export teal" onclick="exportFilteredCSV()">Export Filtered Data (CSV)</button>
+      <button class="btn-export" onclick="exportRulesCSV()">Export Rule Matrix (CSV)</button>
+      <button class="btn-export" onclick="exportSummaryJSON()">Export Slice Telemetry (JSON)</button>
+    </div>
+  </section>
+
+  <div class="print-banner" id="printBanner"></div>
 
   <section class="kpi-grid" id="kpiGrid"></section>
 
@@ -452,13 +509,19 @@ function applyFilters() {
   const fraudRate = totalTxns > 0 ? (labelledFraud / totalTxns) * 100 : 0;
 
   document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi-card"><div class="kpi-title">Total Transactions</div><div class="kpi-value">${totalTxns.toLocaleString()}</div><div class="kpi-sub">$${Math.round(totalVol).toLocaleString()} total volume</div></div>
-    <div class="kpi-card rose"><div class="kpi-title">Labelled Fraud</div><div class="kpi-value">${labelledFraud.toLocaleString()}</div><div class="kpi-sub">${fraudRate.toFixed(2)}% fraud incidence</div></div>
-    <div class="kpi-card amber"><div class="kpi-title">Flagged Alerts</div><div class="kpi-value">${flagged.toLocaleString()}</div><div class="kpi-sub">${tp.toLocaleString()} TP &bull; ${fp.toLocaleString()} FP</div></div>
+    <div class="kpi-card"><div class="kpi-title">Total Transactions</div><div class="kpi-value">${totalTxns.toLocaleString("en-US")}</div><div class="kpi-sub">$${Math.round(totalVol).toLocaleString("en-US")} total volume</div></div>
+    <div class="kpi-card rose"><div class="kpi-title">Labelled Fraud</div><div class="kpi-value">${labelledFraud.toLocaleString("en-US")}</div><div class="kpi-sub">${fraudRate.toFixed(2)}% fraud incidence</div></div>
+    <div class="kpi-card amber"><div class="kpi-title">Flagged Alerts</div><div class="kpi-value">${flagged.toLocaleString("en-US")}</div><div class="kpi-sub">${tp.toLocaleString("en-US")} TP &bull; ${fp.toLocaleString("en-US")} FP</div></div>
     <div class="kpi-card"><div class="kpi-title">Precision</div><div class="kpi-value">${prec.toFixed(1)}%</div><div class="kpi-sub">True positives / Flagged</div></div>
-    <div class="kpi-card teal"><div class="kpi-title">Recall</div><div class="kpi-value">${rec.toFixed(1)}%</div><div class="kpi-sub">${fn} missed fraud (FN)</div></div>
-    <div class="kpi-card emerald"><div class="kpi-title">Prevented Loss</div><div class="kpi-value">$${Math.round(preventedAmt).toLocaleString()}</div><div class="kpi-sub">Flagged true fraud volume</div></div>
+    <div class="kpi-card teal"><div class="kpi-title">Recall</div><div class="kpi-value">${rec.toFixed(1)}%</div><div class="kpi-sub">${fn.toLocaleString("en-US")} missed fraud (FN)</div></div>
+    <div class="kpi-card emerald"><div class="kpi-title">Prevented Loss</div><div class="kpi-value">$${Math.round(preventedAmt).toLocaleString("en-US")}</div><div class="kpi-sub">Flagged true fraud volume</div></div>
   `;
+
+  window.__currentSliceSummary = {
+    filters: { channel: ch, card_tier: tr, merchant_category: ct, rule: rl, midnight_window: md, outcome: oc, search: q },
+    kpis: { total_transactions: totalTxns, total_volume_usd: Number(totalVol.toFixed(2)), labelled_fraud: labelledFraud, fraud_rate_pct: Number(fraudRate.toFixed(2)), flagged_alerts: flagged, tp, fp, fn, precision_pct: Number(prec.toFixed(2)), recall_pct: Number(rec.toFixed(2)), prevented_loss_usd: Number(preventedAmt.toFixed(2)) }
+  };
+  document.getElementById("printBanner").innerHTML = `<strong>Active Filters:</strong> Channel: ${ch} | Tier: ${tr} | Category: ${ct} | Rule: ${rl} | Time Window: ${md === "1" ? "Midnight Edge (23:30-00:30)" : md === "0" ? "Non-Midnight" : "All 24h"} | Outcome: ${oc} | Matching Flagged Rows: ${flagged.toLocaleString("en-US")}`;
 
   filteredRows = baseSlice.filter(r => {
     const isFlag = rl === "ALL" ? true : ruleMatches(r, rl);
@@ -662,6 +725,61 @@ function renderStaticTables() {
   document.getElementById("dqBody").innerHTML = Object.entries(labels).map(([k, lbl]) => `
     <tr><td>${lbl}</td><td><strong>${typeof DATA.audit[k] === "number" ? DATA.audit[k].toLocaleString() : DATA.audit[k]}</strong></td></tr>
   `).join("");
+}
+
+function downloadBlob(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function csvEscape(v) {
+  const s = String(v ?? "");
+  return (s.includes(",") || s.includes('"') || s.includes("\n")) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function exportFilteredCSV() {
+  const cols = [
+    "transaction_id", "card_id", "card_tier", "merchant_id", "merchant_category",
+    "txn_date", "txn_ts_str", "txn_hour", "amount", "channel", "txn_city", "txn_country",
+    "is_midnight_edge_window", "txn_count_10m", "dist_from_prev_km", "amount_zscore_card",
+    "rules_triggered_count", "fraud_risk_score", "triggered_rules_label",
+    "is_flagged_any_rule", "is_fraud", "fraud_scenario", "flag_outcome"
+  ];
+  const lines = [cols.join(",")];
+  filteredRows.forEach(r => lines.push(cols.map(c => csvEscape(r[c])).join(",")));
+  downloadBlob("flagged_transactions_filtered.csv", lines.join("\n"), "text/csv;charset=utf-8;");
+}
+
+function exportRulesCSV() {
+  const cols = [
+    "rule_code", "rule_name", "total_transactions", "labelled_fraud_count",
+    "flagged_count", "true_positives", "false_positives", "false_negatives",
+    "precision", "recall", "f1_score", "prevented_fraud_amount", "missed_fraud_amount"
+  ];
+  const lines = [cols.join(",")];
+  DATA.rule_evaluation.forEach(r => lines.push(cols.map(c => csvEscape(r[c])).join(",")));
+  downloadBlob("fraud_rule_evaluation.csv", lines.join("\n"), "text/csv;charset=utf-8;");
+}
+
+function exportSummaryJSON() {
+  const payload = {
+    generated_at: new Date().toISOString(),
+    active_slice: window.__currentSliceSummary,
+    audit_metrics: DATA.audit,
+    rule_evaluation: DATA.rule_evaluation
+  };
+  downloadBlob("fraud_analytics_slice_export.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8;");
+}
+
+function exportDashboardPDF() {
+  window.print();
 }
 
 initSlicers();

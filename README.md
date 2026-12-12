@@ -54,9 +54,13 @@ An end-to-end fraud pattern detection, data-quality remediation, and risk-monito
 │   ├── fraud_cleaning_and_rules.py     # Cleaning, deduplication, sliding velocity, outlier & 5-rule engine
 │   ├── generate_charts_and_diagrams.py # Generates Star Schema ER diagram & 4-panel analytics figure
 │   ├── build_html_dashboard.py         # Builds self-contained offline interactive HTML dashboard preview
+│   ├── build_pdf_report.py             # Generates multi-page Executive PDF report (KPIs, charts, schema)
 │   └── build_demo_video.py             # Captures live dashboard shots & builds narrated MP4 demo video
+├── reports/
+│   └── Credit_Card_Fraud_Executive_Report.pdf # Multi-page PDF report with KPIs, graphs, ER & alerts
 ├── demo/
 │   └── credit_card_fraud_demo.mp4      # Narrated 2m53s HD demo walkthrough (H.264 + AAC)
+├── netlify.toml                        # Zero-build Netlify deployment config (serves dashboard at /)
 ├── notebooks/
 │   └── credit_card_fraud_analysis.ipynb # Executed EDA, rule evaluation, and midnight edge-case notebook
 ├── sql/
@@ -94,13 +98,19 @@ python python/generate_dataset.py
 python python/fraud_cleaning_and_rules.py
 python python/generate_charts_and_diagrams.py
 python python/build_html_dashboard.py
+python python/build_pdf_report.py
 python python/build_demo_video.py
 python -m unittest discover -s tests -v
 ```
 
-### 2. Explore the Interactive Dashboard & Demo Video
+### 2. Explore the Interactive Dashboard, PDF Exports & Demo Video
 - **Demo Video**: Watch [`demo/credit_card_fraud_demo.mp4`](demo/credit_card_fraud_demo.mp4) (`2m 53s` narrated walkthrough) alongside the storyboard in `docs/05_demo_video_script.md`.
-- **Instant Browser Preview**: Open `dashboard_preview/index.html` in any browser to filter by Channel, Card Tier, Merchant Category, Fraud Rule, Outcome (`TP`/`FP`/`FN`), and Midnight Edge Window, and click any flagged transaction row for full telemetry drill-down.
+- **Executive PDF Report**: Open [`reports/Credit_Card_Fraud_Executive_Report.pdf`](reports/Credit_Card_Fraud_Executive_Report.pdf) for a 5-page print-ready PDF containing KPIs, Rule Confusion Matrix, Data Quality Audit, Charts, Star Schema, and Flagged Transactions.
+- **Instant Browser Preview & Live PDF/CSV Export**: Open `dashboard_preview/index.html` in any browser to slice by Channel, Card Tier, Merchant Category, Fraud Rule, Outcome (`TP`/`FP`/`FN`), and Midnight Edge Window, click any flagged row for full telemetry drill-down, or use the **Export** bar to save the **filtered dashboard & graphs as PDF**, **filtered transactions as CSV**, **rule matrix as CSV**, or **slice telemetry as JSON**.
+- **Deploy on Netlify (Zero Build Step)**:
+  1. Log in to [Netlify](https://app.netlify.com/) -> **Add new site -> Import an existing project -> GitHub** -> select `shivgoyal0307study-afk/credit-card-fraud-pattern-analysis`.
+  2. Netlify automatically detects `netlify.toml` (`publish = "."`, empty build command) and serves `dashboard_preview/index.html` directly at your root URL (`/`), with `/reports/Credit_Card_Fraud_Executive_Report.pdf` and `/demo/credit_card_fraud_demo.mp4` live alongside it.
+  3. Alternatively, run `npx netlify-cli deploy --prod --dir=.` from the repository root.
 - **Power BI Desktop (`.pbip` -> `.pbix`)**: Follow `powerbi/PowerBI_Build_Guide.md` to open `powerbi/CreditCardFraudAnalytics.pbip` in Power BI Desktop and export a binary `.pbix` file. *(Note: Power BI Desktop is not pre-installed in this build environment, so the native `.pbip`/TMDL project and interactive HTML preview are provided in place of a compiled `.pbix` binary.)*
 
 ### 3. Deploy on Oracle Database

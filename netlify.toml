@@ -1,0 +1,23 @@
+# Netlify static deployment configuration
+# Zero build step required — publishes static dashboard, PDF reports, charts, and demo video.
+
+[build]
+  publish = "."
+  command = ""
+
+# Serve the interactive Power BI preview dashboard at the root URL
+[[redirects]]
+  from = "/"
+  to = "/dashboard_preview/index.html"
+  status = 200
+
+[[headers]]
+  for = "/reports/*.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = "inline"
+
+[[headers]]
+  for = "/demo/*.mp4"
+  [headers.values]
+    Content-Type = "video/mp4"
