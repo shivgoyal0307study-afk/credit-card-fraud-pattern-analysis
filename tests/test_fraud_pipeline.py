@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "python"))
 
 from fraud_cleaning_and_rules import (  # noqa: E402
     apply_fraud_rules_and_outliers,
+    build_fallback_dimensions,
     clean_transactions,
     evaluate_rule,
     parse_midnight_safe_timestamps,
@@ -124,6 +125,42 @@ class TestFraudPipeline(unittest.TestCase):
         )
         self.assertEqual(recomputed["precision"], any_row["precision"])
         self.assertEqual(recomputed["recall"], any_row["recall"])
+
+    def test_custom_standalone_csv_dimension_fallback(self) -> None:
+        raw = pd.DataFrame(
+            [
+                {
+                    "transaction_id": "CUST_1",
+                    "card_id": "NEW_CARD_99",
+                    "merchant_id": "NEW_MERCH_88",
+                    "merchant_category": "Crypto & Wire Transfers",
+                    "txn_timestamp": "2026-04-01 23:59:00",
+                    "amount": 2.00,
+                    "channel": "ONLINE",
+                    "txn_lat": 40.7128,
+                    "txn_lon": -74.0060,
+                    "is_fraud": 1,
+                },
+                {
+                    "transaction_id": "CUST_2",
+                    "card_id": "NEW_CARD_99",
+                    "merchant_id": "NEW_MERCH_89",
+                    "merchant_category": "Crypto & Wire Transfers",
+                    "txn_timestamp": "2026-04-02 00:05:00",
+                    "amount": 1200.00,
+                    "channel": "ONLINE",
+                    "txn_lat": 51.5074,
+                    "txn_lon": -0.1278,
+                    "is_fraud": 1,
+                },
+            ]
+        )
+        cards, merchs = build_fallback_dimensions(raw, None, None)
+        clean, audit = clean_transactions(raw, cards, merchs)
+        scored = apply_fraud_rules_and_outliers(clean)
+        self.assertEqual(audit["clean_row_count"], 2)
+        self.assertEqual(int(scored.loc[scored["transaction_id"] == "CUST_2", "rule_r4_midnight_cnp"].iloc[0]), 1)
+        self.assertEqual(int(scored.loc[scored["transaction_id"] == "CUST_2", "rule_r5_card_testing"].iloc[0]), 1)
 
 
 if __name__ == "__main__":

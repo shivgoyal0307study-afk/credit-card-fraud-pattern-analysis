@@ -227,13 +227,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .btn-export.pdf { background: #e11d48; }
   .btn-export.teal { background: #0f766e; }
   .btn-export.blue { background: #0284c7; }
+  .btn-export.amber { background: #d97706; }
+  .btn-export.slate { background: #475569; }
   .btn-export:hover { opacity: 0.92; }
+  .upload-bar {
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .upload-status { font-size: 0.82rem; color: #334155; }
   .print-banner { display: none; margin-bottom: 12px; padding: 10px 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; color: #334155; }
   @media print {
     @page { size: landscape; margin: 10mm; }
     body { background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     header { box-shadow: none; padding: 10px 16px; }
-    .tabs, .slicers, .export-bar, .pagination, #searchBox, .modal-backdrop { display: none !important; }
+    .tabs, .slicers, .export-bar, .upload-bar, .pagination, #searchBox, .modal-backdrop { display: none !important; }
     .print-banner { display: block !important; }
     #tab-overview, #tab-flagged, #tab-dq { display: block !important; }
     .card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 12px; box-shadow: none; }
@@ -296,6 +311,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <option value="FP">FP — False Positives</option>
         <option value="FN">FN — Missed Fraud</option>
       </select>
+    </div>
+  </section>
+
+  <section class="upload-bar" id="uploadBar">
+    <div>
+      <div class="export-bar-title">Upload Custom Dataset Manually (Client-Side Cleaning, Dedup &amp; R1–R5 Scoring)</div>
+      <div class="upload-status" id="uploadStatus">Active Dataset: <strong>Built-in Banking Dataset (50,038 clean txns)</strong> &bull; Upload any CSV with <code>card_id</code>, <code>amount</code>, <code>txn_timestamp</code> (optional: <code>transaction_id</code>, <code>merchant_id</code>, <code>channel</code>, <code>merchant_category</code>, <code>is_fraud</code>).</div>
+    </div>
+    <div class="export-actions">
+      <input type="file" id="csvUploadInput" accept=".csv,text/csv" class="hidden" onchange="handleCSVUpload(this.files[0])" />
+      <button class="btn-export amber" onclick="document.getElementById('csvUploadInput').click()">Upload CSV Dataset</button>
+      <button class="btn-export slate" onclick="downloadSampleTemplate()">Download CSV Template</button>
+      <button class="btn-export hidden" id="resetDatasetBtn" onclick="resetToDefaultDataset()">Reset to Built-in Dataset</button>
     </div>
   </section>
 
@@ -423,26 +451,32 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 <script id="fraud-data" type="application/json">__EMBEDDED_JSON__</script>
 <script>
-const DATA = JSON.parse(document.getElementById("fraud-data").textContent);
+const DEFAULT_DATA = JSON.parse(document.getElementById("fraud-data").textContent);
+let DATA = DEFAULT_DATA;
 let filteredRows = [];
 let currentPage = 1;
 const PAGE_SIZE = 25;
 
 function initSlicers() {
-  const channels = [...new Set(DATA.slice_cube.map(d => d.channel))].sort();
-  const tiers = [...new Set(DATA.slice_cube.map(d => d.card_tier))].sort();
-  const cats = [...new Set(DATA.slice_cube.map(d => d.merchant_category))].sort();
-  fillSelect("fChannel", channels);
-  fillSelect("fTier", tiers);
-  fillSelect("fCategory", cats);
+  populateSlicerOptions();
   renderStaticTables();
   renderRulePRChart();
   renderHourlyChart();
   applyFilters();
 }
 
-function fillSelect(id, items) {
+function populateSlicerOptions() {
+  const channels = [...new Set(DATA.slice_cube.map(d => d.channel))].sort();
+  const tiers = [...new Set(DATA.slice_cube.map(d => d.card_tier))].sort();
+  const cats = [...new Set(DATA.slice_cube.map(d => d.merchant_category))].sort();
+  fillSelect("fChannel", channels, "All Channels");
+  fillSelect("fTier", tiers, "All Tiers");
+  fillSelect("fCategory", cats, "All Categories");
+}
+
+function fillSelect(id, items, defaultLabel) {
   const sel = document.getElementById(id);
+  sel.innerHTML = `<option value="ALL">${defaultLabel}</option>`;
   items.forEach(v => {
     const o = document.createElement("option");
     o.value = v; o.textContent = v;
@@ -567,13 +601,13 @@ function renderRulePRChart() {
 
 function renderHourlyChart() {
   const hrs = DATA.hourly;
-  const maxRate = Math.max(...hrs.map(d => (d.fraud_txns / d.total_txns) * 100), 1);
+  const maxRate = Math.max(...hrs.map(d => d.total_txns > 0 ? (d.fraud_txns / d.total_txns) * 100 : 0), 1);
   const w = 580, h = 250, padL = 44, padB = 28, padT = 18;
   const chartW = w - padL - 16, chartH = h - padB - padT;
   const bw = chartW / 24;
   let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;">`;
   hrs.forEach(d => {
-    const rate = (d.fraud_txns / d.total_txns) * 100;
+    const rate = d.total_txns > 0 ? (d.fraud_txns / d.total_txns) * 100 : 0;
     const bh = (rate / maxRate) * chartH;
     const x = padL + d.txn_hour * bw + 2;
     const isNight = [23, 0, 1, 2, 3, 4].includes(d.txn_hour);
@@ -780,6 +814,348 @@ function exportSummaryJSON() {
 
 function exportDashboardPDF() {
   window.print();
+}
+
+function exportDashboardPDF() {
+  window.print();
+}
+
+function parseCSVText(text) {
+  const rows = [];
+  let row = [], val = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"' && text[i + 1] === '"') { val += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ",") { row.push(val.trim()); val = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(val.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+        row = []; val = "";
+      } else val += ch;
+    }
+  }
+  if (val.length || row.length) {
+    row.push(val.trim());
+    if (row.some(c => c !== "")) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.toLowerCase().trim());
+  return rows.slice(1).map(cols => {
+    const obj = {};
+    headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
+    return obj;
+  });
+}
+
+function parseMidnightSafeTS(rawStr) {
+  const s = String(rawStr || "").trim();
+  const is24 = s.endsWith(" 24:00:00");
+  const normalized = is24 ? s.slice(0, 10) + " 00:00:00" : s;
+  const iso = normalized.includes("T") ? normalized : normalized.replace(" ", "T");
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return { date: null, is24: false };
+  if (is24) d.setDate(d.getDate() + 1);
+  return { date: d, is24 };
+}
+
+function formatTS(d) {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function haversineKmJS(lat1, lon1, lat2, lon2) {
+  const rad = Math.PI / 180, R = 6371;
+  const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+function processUploadedDataset(rawRows, fileName) {
+  const HIGH_RISK = new Set(["Online Gaming & Betting", "Jewelry & Luxury Goods", "Electronics & Appliances", "Airlines & Travel", "Crypto & Wire Transfers"]);
+  const audit = {
+    raw_row_count: rawRows.length,
+    raw_fraud_count: 0,
+    channel_casing_whitespace_fixed: 0,
+    midnight_24h_timestamps_fixed: 0,
+    invalid_timestamps_dropped: 0,
+    missing_amounts_dropped: 0,
+    non_positive_amounts_dropped: 0,
+    exact_duplicate_ids_removed: 0,
+    near_duplicate_double_taps_removed: 0,
+    clean_row_count: 0,
+    clean_fraud_count: 0,
+    clean_legit_count: 0,
+    fraud_rate_pct: 0,
+    imbalance_ratio: 0,
+    midnight_edge_txn_count: 0,
+    midnight_edge_fraud_count: 0
+  };
+
+  let cleaned = [];
+  rawRows.forEach((r, idx) => {
+    const rawFraud = Number(r.is_fraud || 0) === 1 ? 1 : 0;
+    if (rawFraud === 1) audit.raw_fraud_count++;
+
+    const rawChan = String(r.channel || "ONLINE");
+    const normChan = rawChan.trim().toUpperCase() || "ONLINE";
+    if (rawChan !== normChan && r.channel !== undefined) audit.channel_casing_whitespace_fixed++;
+
+    const tsField = r.txn_timestamp || r.txn_ts || r.timestamp || "";
+    const parsed = parseMidnightSafeTS(tsField);
+    if (!parsed.date) { audit.invalid_timestamps_dropped++; return; }
+    if (parsed.is24) audit.midnight_24h_timestamps_fixed++;
+
+    const amtRaw = r.amount !== undefined ? r.amount : r.amt;
+    if (amtRaw === "" || amtRaw === undefined || isNaN(Number(amtRaw))) { audit.missing_amounts_dropped++; return; }
+    const amt = Number(amtRaw);
+    if (amt <= 0) { audit.non_positive_amounts_dropped++; return; }
+
+    const cat = String(r.merchant_category || "General Retail").trim() || "General Retail";
+    const isCnp = r.is_card_not_present !== undefined && r.is_card_not_present !== ""
+      ? Number(r.is_card_not_present) === 1
+      : normChan.includes("ONLINE");
+    const isHighRisk = r.is_high_risk_mcc !== undefined && r.is_high_risk_mcc !== ""
+      ? Number(r.is_high_risk_mcc) === 1
+      : HIGH_RISK.has(cat);
+
+    cleaned.push({
+      transaction_id: String(r.transaction_id || `CSV_TXN_${idx + 1}`),
+      card_id: String(r.card_id || "CARD_CUSTOM"),
+      card_tier: String(r.card_tier || "CLASSIC").toUpperCase(),
+      merchant_id: String(r.merchant_id || `MERCH_${cat.slice(0, 8)}`),
+      merchant_category: cat,
+      is_high_risk_mcc: isHighRisk ? 1 : 0,
+      txn_date_obj: parsed.date,
+      txn_date: formatTS(parsed.date).slice(0, 10),
+      txn_ts_str: formatTS(parsed.date),
+      epoch_sec: Math.floor(parsed.date.getTime() / 1000),
+      txn_hour: parsed.date.getHours(),
+      amount: amt,
+      channel: normChan,
+      is_card_not_present: isCnp ? 1 : 0,
+      txn_city: String(r.txn_city || "Unknown"),
+      txn_country: String(r.txn_country || "US"),
+      txn_lat: isNaN(Number(r.txn_lat)) || r.txn_lat === "" ? 40.7128 : Number(r.txn_lat),
+      txn_lon: isNaN(Number(r.txn_lon)) || r.txn_lon === "" ? -74.006 : Number(r.txn_lon),
+      is_fraud: rawFraud,
+      fraud_scenario: String(r.fraud_scenario || (rawFraud ? "LABELLED_FRAUD" : "LEGIT"))
+    });
+  });
+
+  // Exact duplicate transaction_id removal (chronological)
+  cleaned.sort((a, b) => a.epoch_sec - b.epoch_sec);
+  const seenIds = new Set();
+  const afterExact = [];
+  cleaned.forEach(r => {
+    if (seenIds.has(r.transaction_id)) audit.exact_duplicate_ids_removed++;
+    else { seenIds.add(r.transaction_id); afterExact.push(r); }
+  });
+
+  // Near-duplicate double-taps (same card + merchant + amount within <= 20s)
+  afterExact.sort((a, b) => (a.card_id + a.merchant_id + a.amount).localeCompare(b.card_id + b.merchant_id + b.amount) || a.epoch_sec - b.epoch_sec);
+  const finalRows = [];
+  for (let i = 0; i < afterExact.length; i++) {
+    const cur = afterExact[i];
+    const prev = finalRows.length ? finalRows[finalRows.length - 1] : null;
+    if (prev && prev.card_id === cur.card_id && prev.merchant_id === cur.merchant_id && prev.amount === cur.amount && (cur.epoch_sec - prev.epoch_sec) <= 20) {
+      audit.near_duplicate_double_taps_removed++;
+    } else {
+      finalRows.push(cur);
+    }
+  }
+
+  // Sort by card_id, epoch_sec for velocity & geo checks
+  finalRows.sort((a, b) => a.card_id.localeCompare(b.card_id) || a.epoch_sec - b.epoch_sec || a.transaction_id.localeCompare(b.transaction_id));
+
+  // Cardholder stats & Category MAD stats
+  const cardAmts = {}, catAmts = {};
+  finalRows.forEach(r => {
+    (cardAmts[r.card_id] = cardAmts[r.card_id] || []).push(r.amount);
+    (catAmts[r.merchant_category] = catAmts[r.merchant_category] || []).push(r.amount);
+  });
+  const cardStats = {};
+  Object.entries(cardAmts).forEach(([k, arr]) => {
+    const mean = arr.reduce((s, x) => s + x, 0) / arr.length;
+    const sd = arr.length > 1 ? Math.sqrt(arr.reduce((s, x) => s + (x - mean) ** 2, 0) / (arr.length - 1)) : 1;
+    cardStats[k] = { count: arr.length, mean, sd: Math.max(sd, 1) };
+  });
+  const catStats = {};
+  Object.entries(catAmts).forEach(([k, arr]) => {
+    const sorted = [...arr].sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    const devs = sorted.map(x => Math.abs(x - med)).sort((a, b) => a - b);
+    const mad = Math.max(devs[Math.floor(devs.length / 2)], 1);
+    catStats[k] = { med, mad };
+  });
+
+  let left10 = 0, left1h = 0;
+  for (let i = 0; i < finalRows.length; i++) {
+    const r = finalRows[i];
+    if (i === 0 || finalRows[i - 1].card_id !== r.card_id) {
+      left10 = i; left1h = i;
+      r.dist_from_prev_km = 0; r.mins_since_prev_txn = 999999;
+      r.prev_is_micro = false;
+    } else {
+      const prev = finalRows[i - 1];
+      r.dist_from_prev_km = haversineKmJS(prev.txn_lat, prev.txn_lon, r.txn_lat, r.txn_lon);
+      r.mins_since_prev_txn = (r.epoch_sec - prev.epoch_sec) / 60;
+      r.prev_is_micro = prev.amount <= 5 && prev.is_card_not_present === 1 && r.mins_since_prev_txn <= 15;
+    }
+    while (finalRows[left10].card_id !== r.card_id || r.epoch_sec - finalRows[left10].epoch_sec > 600) left10++;
+    while (finalRows[left1h].card_id !== r.card_id || r.epoch_sec - finalRows[left1h].epoch_sec > 3600) left1h++;
+    r.txn_count_10m = i - left10 + 1;
+    r.txn_count_1h = i - left1h + 1;
+
+    const secs = r.txn_date_obj.getHours() * 3600 + r.txn_date_obj.getMinutes() * 60 + r.txn_date_obj.getSeconds();
+    r.is_midnight_edge_window = (secs >= 23 * 3600 + 1800 || secs <= 1800) ? 1 : 0;
+    const isLateNight = (secs >= 23 * 3600 + 1800 || secs <= 4 * 3600 + 1800);
+
+    const cs = cardStats[r.card_id];
+    const ms = catStats[r.merchant_category];
+    r.amount_zscore_card = (r.amount - cs.mean) / cs.sd;
+    const modZ = (0.6745 * (r.amount - ms.med)) / ms.mad;
+
+    r.r1 = (cs.count >= 5 && r.amount_zscore_card >= 3.2 && r.amount >= 750) || (modZ >= 5.5 && r.amount >= 1100) ? 1 : 0;
+    r.r2 = (r.txn_count_10m >= 3 || r.txn_count_1h >= 4) ? 1 : 0;
+    r.r3 = (r.mins_since_prev_txn <= 60 && r.dist_from_prev_km > 500) ? 1 : 0;
+    r.r4 = (isLateNight && r.is_card_not_present === 1 && r.is_high_risk_mcc === 1 && r.amount >= 500) ? 1 : 0;
+    r.r5 = (r.prev_is_micro && r.amount >= 300 && r.is_card_not_present === 1) ? 1 : 0;
+
+    const labels = [];
+    if (r.r3) labels.push("R3_GEO_VELOCITY");
+    if (r.r5) labels.push("R5_CARD_TESTING");
+    if (r.r2) labels.push("R2_VELOCITY_BURST");
+    if (r.r4) labels.push("R4_MIDNIGHT_CNP");
+    if (r.r1) labels.push("R1_AMOUNT_OUTLIER");
+
+    r.rules_triggered_count = r.r1 + r.r2 + r.r3 + r.r4 + r.r5;
+    r.is_flagged_any_rule = r.rules_triggered_count >= 1 ? 1 : 0;
+    r.is_flagged_multi_rule = r.rules_triggered_count >= 2 ? 1 : 0;
+    r.fraud_risk_score = Math.min(100, r.r1 * 25 + r.r2 * 40 + r.r3 * 45 + r.r4 * 35 + r.r5 * 45);
+    r.triggered_rules_label = labels.length ? labels.join("|") : "NONE";
+    r.flag_outcome = (r.is_flagged_any_rule && r.is_fraud) ? "TP" : (r.is_flagged_any_rule && !r.is_fraud) ? "FP" : (!r.is_flagged_any_rule && r.is_fraud) ? "FN" : "TN";
+
+    if (r.is_fraud) audit.clean_fraud_count++; else audit.clean_legit_count++;
+    if (r.is_midnight_edge_window) {
+      audit.midnight_edge_txn_count++;
+      if (r.is_fraud) audit.midnight_edge_fraud_count++;
+    }
+  }
+
+  audit.clean_row_count = finalRows.length;
+  audit.fraud_rate_pct = finalRows.length ? Number(((audit.clean_fraud_count / finalRows.length) * 100).toFixed(4)) : 0;
+  audit.imbalance_ratio = Number((audit.clean_legit_count / Math.max(1, audit.clean_fraud_count)).toFixed(2));
+
+  const evalRule = (code, name, predFn) => {
+    let flagged = 0, tp = 0, fp = 0, fn = 0, prevAmt = 0, missAmt = 0;
+    finalRows.forEach(r => {
+      const f = predFn(r);
+      if (f) flagged++;
+      if (f && r.is_fraud) { tp++; prevAmt += r.amount; }
+      else if (f && !r.is_fraud) fp++;
+      else if (!f && r.is_fraud) { fn++; missAmt += r.amount; }
+    });
+    const prec = flagged ? tp / flagged : 0;
+    const rec = audit.clean_fraud_count ? tp / audit.clean_fraud_count : 0;
+    const f1 = (prec + rec) ? (2 * prec * rec) / (prec + rec) : 0;
+    return {
+      rule_code: code, rule_name: name, total_transactions: finalRows.length,
+      labelled_fraud_count: audit.clean_fraud_count, flagged_count: flagged,
+      true_positives: tp, false_positives: fp, false_negatives: fn,
+      precision: Number(prec.toFixed(4)), recall: Number(rec.toFixed(4)), f1_score: Number(f1.toFixed(4)),
+      prevented_fraud_amount: Number(prevAmt.toFixed(2)), missed_fraud_amount: Number(missAmt.toFixed(2))
+    };
+  };
+
+  const rule_evaluation = [
+    evalRule("R1", "High-Amount Statistical Outlier (Z-Score/MAD)", r => r.r1 === 1),
+    evalRule("R2", "Cross-Midnight Rapid Velocity Burst (10m/1h)", r => r.r2 === 1),
+    evalRule("R3", "Impossible Geo-Velocity (>500 km in <=60m)", r => r.r3 === 1),
+    evalRule("R4", "Midnight High-Value CNP at High-Risk MCC", r => r.r4 === 1),
+    evalRule("R5", "Card Testing Micro-Probe & Cashout Pair", r => r.r5 === 1),
+    evalRule("ANY_RULE", "Combined Policy (>= 1 Rule Triggered)", r => r.is_flagged_any_rule === 1),
+    evalRule("MULTI_RULE", "High-Confidence Policy (>= 2 Rules Triggered)", r => r.is_flagged_multi_rule === 1),
+  ];
+
+  const hourly = Array.from({ length: 24 }, (_, h) => ({ txn_hour: h, total_txns: 0, flagged_txns: 0, fraud_txns: 0 }));
+  const sliceMap = {};
+  finalRows.forEach(r => {
+    const h = hourly[r.txn_hour];
+    h.total_txns++;
+    if (r.is_flagged_any_rule) h.flagged_txns++;
+    if (r.is_fraud) h.fraud_txns++;
+    const sk = `${r.channel}|${r.card_tier}|${r.merchant_category}|${r.is_midnight_edge_window}`;
+    if (!sliceMap[sk]) sliceMap[sk] = { channel: r.channel, card_tier: r.card_tier, merchant_category: r.merchant_category, is_midnight_edge_window: r.is_midnight_edge_window, total_txns: 0, total_amount: 0 };
+    sliceMap[sk].total_txns++;
+    sliceMap[sk].total_amount += r.amount;
+  });
+
+  const flagged_and_fraud_rows = finalRows
+    .filter(r => r.is_flagged_any_rule === 1 || r.is_fraud === 1)
+    .sort((a, b) => b.fraud_risk_score - a.fraud_risk_score || b.amount - a.amount);
+
+  DATA = {
+    audit,
+    rule_evaluation,
+    hourly,
+    slice_cube: Object.values(sliceMap),
+    flagged_and_fraud_rows
+  };
+
+  populateSlicerOptions();
+  renderStaticTables();
+  renderRulePRChart();
+  renderHourlyChart();
+  applyFilters();
+
+  const dropped = audit.invalid_timestamps_dropped + audit.missing_amounts_dropped + audit.non_positive_amounts_dropped + audit.exact_duplicate_ids_removed + audit.near_duplicate_double_taps_removed;
+  document.getElementById("uploadStatus").innerHTML = `Active Custom Dataset: <strong>${fileName}</strong> (${audit.raw_row_count.toLocaleString("en-US")} raw &rarr; <strong>${audit.clean_row_count.toLocaleString("en-US")} clean</strong>, ${dropped} invalid/duplicate rows removed, ${audit.midnight_24h_timestamps_fixed} '24:00:00' fixed)`;
+  document.getElementById("resetDatasetBtn").classList.remove("hidden");
+}
+
+function handleCSVUpload(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const parsed = parseCSVText(String(e.target.result || ""));
+    if (!parsed.length) {
+      alert("Could not parse CSV rows. Ensure your file has a header row and at least 1 data row.");
+      return;
+    }
+    const keys = Object.keys(parsed[0]);
+    if (!keys.includes("card_id") || (!keys.includes("amount") && !keys.includes("amt")) || (!keys.includes("txn_timestamp") && !keys.includes("txn_ts") && !keys.includes("timestamp"))) {
+      alert("Required columns missing. CSV must include: card_id, amount, and txn_timestamp (or txn_ts).");
+      return;
+    }
+    processUploadedDataset(parsed, file.name);
+  };
+  reader.readAsText(file);
+}
+
+function resetToDefaultDataset() {
+  DATA = DEFAULT_DATA;
+  document.getElementById("csvUploadInput").value = "";
+  document.getElementById("uploadStatus").innerHTML = `Active Dataset: <strong>Built-in Banking Dataset (50,038 clean txns)</strong> &bull; Upload any CSV with <code>card_id</code>, <code>amount</code>, <code>txn_timestamp</code> (optional: <code>transaction_id</code>, <code>merchant_id</code>, <code>channel</code>, <code>merchant_category</code>, <code>is_fraud</code>).`;
+  document.getElementById("resetDatasetBtn").classList.add("hidden");
+  initSlicers();
+}
+
+function downloadSampleTemplate() {
+  const sample = [
+    "transaction_id,card_id,card_tier,merchant_id,merchant_category,txn_timestamp,amount,channel,is_card_not_present,txn_city,txn_country,txn_lat,txn_lon,is_fraud",
+    "TXN_U001,CARD_9001,GOLD,M_101,Online Gaming & Betting,2026-04-01 23:55:10,2.50,ONLINE,1,New York,US,40.7128,-74.0060,1",
+    "TXN_U002,CARD_9001,GOLD,M_102,Crypto & Wire Transfers,2026-04-02 00:02:15,1450.00,ONLINE,1,London,UK,51.5074,-0.1278,1",
+    "TXN_U003,CARD_9001,GOLD,M_102,Crypto & Wire Transfers,2026-04-02 00:02:25,1450.00,online ,1,London,UK,51.5074,-0.1278,1",
+    "TXN_U004,CARD_9002,CLASSIC,M_103,Grocery & Supermarkets,2026-04-01 24:00:00,64.20,POS_CHIP,0,Chicago,US,41.8781,-87.6298,0",
+    "TXN_U005,CARD_9002,CLASSIC,M_103,Grocery & Supermarkets,2026-04-02 12:15:00,48.90,POS_CHIP,0,Chicago,US,41.8781,-87.6298,0"
+  ].join("\n");
+  downloadBlob("sample_transactions_upload_template.csv", sample, "text/csv;charset=utf-8;");
 }
 
 initSlicers();

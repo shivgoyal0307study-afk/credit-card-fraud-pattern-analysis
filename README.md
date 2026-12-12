@@ -55,9 +55,11 @@ An end-to-end fraud pattern detection, data-quality remediation, and risk-monito
 │   ├── generate_charts_and_diagrams.py # Generates Star Schema ER diagram & 4-panel analytics figure
 │   ├── build_html_dashboard.py         # Builds self-contained offline interactive HTML dashboard preview
 │   ├── build_pdf_report.py             # Generates multi-page Executive PDF report (KPIs, charts, schema)
+│   ├── build_synopsis_pdf.py           # Generates ABES-format academic Project Synopsis PDF
 │   └── build_demo_video.py             # Captures live dashboard shots & builds narrated MP4 demo video
 ├── reports/
-│   └── Credit_Card_Fraud_Executive_Report.pdf # Multi-page PDF report with KPIs, graphs, ER & alerts
+│   ├── Credit_Card_Fraud_Executive_Report.pdf # Multi-page PDF report with KPIs, graphs, ER & alerts
+│   └── Project_Synopsis.pdf                   # 3-page academic Project Synopsis PDF
 ├── demo/
 │   └── credit_card_fraud_demo.mp4      # Narrated 2m53s HD demo walkthrough (H.264 + AAC)
 ├── netlify.toml                        # Zero-build Netlify deployment config (serves dashboard at /)
@@ -78,6 +80,7 @@ An end-to-end fraud pattern detection, data-quality remediation, and risk-monito
 ├── dashboard_preview/
 │   └── index.html                      # Interactive zero-dependency HTML dashboard (slicers + drill-down modal)
 ├── docs/
+│   ├── 00_project_synopsis.md
 │   ├── 01_problem_statement_and_kpis.md
 │   ├── 02_star_schema_er_diagram.md
 │   ├── 03_data_quality_report.md
@@ -99,11 +102,16 @@ python python/fraud_cleaning_and_rules.py
 python python/generate_charts_and_diagrams.py
 python python/build_html_dashboard.py
 python python/build_pdf_report.py
+python python/build_synopsis_pdf.py
 python python/build_demo_video.py
 python -m unittest discover -s tests -v
 ```
 
-### 2. Explore the Interactive Dashboard, PDF Exports & Demo Video
+*(Optional CLI upload for your own CSV file: `python python/fraud_cleaning_and_rules.py --input path/to/your_transactions.csv --rebuild-dashboard`)*
+
+### 2. Explore the Interactive Dashboard, Manual CSV Upload, PDF Exports & Demo Video
+- **Project Synopsis**: Open [`reports/Project_Synopsis.pdf`](reports/Project_Synopsis.pdf) (or [`docs/00_project_synopsis.md`](docs/00_project_synopsis.md)).
+- **Manual Dataset Upload**: In `dashboard_preview/index.html` (or on your Netlify site), click **Upload CSV Dataset** (or **Download CSV Template**) to clean, deduplicate, and score any custom transaction CSV directly in the browser and refresh all KPIs, charts, and exports.
 - **Demo Video**: Watch [`demo/credit_card_fraud_demo.mp4`](demo/credit_card_fraud_demo.mp4) (`2m 53s` narrated walkthrough) alongside the storyboard in `docs/05_demo_video_script.md`.
 - **Executive PDF Report**: Open [`reports/Credit_Card_Fraud_Executive_Report.pdf`](reports/Credit_Card_Fraud_Executive_Report.pdf) for a 5-page print-ready PDF containing KPIs, Rule Confusion Matrix, Data Quality Audit, Charts, Star Schema, and Flagged Transactions.
 - **Instant Browser Preview & Live PDF/CSV Export**: Open `dashboard_preview/index.html` in any browser to slice by Channel, Card Tier, Merchant Category, Fraud Rule, Outcome (`TP`/`FP`/`FN`), and Midnight Edge Window, click any flagged row for full telemetry drill-down, or use the **Export** bar to save the **filtered dashboard & graphs as PDF**, **filtered transactions as CSV**, **rule matrix as CSV**, or **slice telemetry as JSON**.

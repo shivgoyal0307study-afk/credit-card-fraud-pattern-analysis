@@ -22,6 +22,7 @@ Credit Card Transaction Cleaning, Outlier Detection & Fraud Rule Engine
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -115,17 +116,58 @@ def clean_transactions(
     audit["near_duplicate_double_taps_removed"] = int(near_dup_mask.sum())
     df = df[~near_dup_mask].copy()
 
-    # Merge cardholder & merchant metadata
+    # Fill optional columns cleanly when processing a standalone custom CSV upload
+    if "is_fraud" not in df.columns:
+        df["is_fraud"] = 0
+    df["is_fraud"] = pd.to_numeric(df["is_fraud"], errors="coerce").fillna(0).astype(int)
+    if "fraud_scenario" not in df.columns:
+        df["fraud_scenario"] = np.where(df["is_fraud"] == 1, "LABELLED_FRAUD", "LEGIT")
+    if "currency" not in df.columns:
+        df["currency"] = "USD"
+    if "channel" not in df.columns:
+        df["channel"] = "ONLINE"
+    if "is_card_not_present" not in df.columns:
+        df["is_card_not_present"] = df["channel"].astype(str).str.upper().str.contains("ONLINE").astype(int)
+    if "txn_city" not in df.columns:
+        df["txn_city"] = "Unknown"
+    if "txn_country" not in df.columns:
+        df["txn_country"] = "US"
+    if "txn_lat" not in df.columns:
+        df["txn_lat"] = 40.7128
+    if "txn_lon" not in df.columns:
+        df["txn_lon"] = -74.0060
+    if "txn_timestamp" not in df.columns and "txn_ts" in df.columns:
+        df["txn_timestamp"] = df["txn_ts"]
+
+    # Merge cardholder & merchant metadata (with safe fallbacks for unknown IDs in custom CSVs)
     df = df.merge(
         cardholders[["card_id", "customer_id", "card_tier", "credit_limit", "home_city", "home_country"]],
         on="card_id",
         how="left",
     )
+    df["customer_id"] = df["customer_id"].fillna("CUST_" + df["card_id"].astype(str))
+    df["card_tier"] = df["card_tier"].fillna("CLASSIC")
+    df["credit_limit"] = df["credit_limit"].fillna(10000.0)
+    df["home_city"] = df["home_city"].fillna(df["txn_city"])
+    df["home_country"] = df["home_country"].fillna(df["txn_country"])
+
     df = df.merge(
         merchants[["merchant_id", "merchant_name", "mcc_code", "merchant_category", "is_high_risk_mcc", "cat_mean_amt", "cat_std_amt"]],
         on="merchant_id",
         how="left",
     )
+    high_risk_cats = {
+        "Online Gaming & Betting", "Jewelry & Luxury Goods", "Electronics & Appliances",
+        "Airlines & Travel", "Crypto & Wire Transfers",
+    }
+    df["merchant_name"] = df["merchant_name"].fillna("Merchant " + df["merchant_id"].astype(str))
+    df["mcc_code"] = df["mcc_code"].fillna("5999")
+    df["merchant_category"] = df["merchant_category"].fillna("General Retail")
+    df["is_high_risk_mcc"] = df["is_high_risk_mcc"].fillna(
+        df["merchant_category"].isin(high_risk_cats).astype(int)
+    ).astype(int)
+    df["cat_mean_amt"] = df["cat_mean_amt"].fillna(df["amount"].median())
+    df["cat_std_amt"] = df["cat_std_amt"].fillna(max(1.0, float(df["amount"].std() or 50.0)))
 
     # Sort chronologically per card for window feature computation
     df = df.sort_values(["card_id", "txn_ts", "transaction_id"]).reset_index(drop=True)
@@ -601,15 +643,96 @@ def build_dashboard_json(df: pd.DataFrame, eval_df: pd.DataFrame, audit: dict[st
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
+def build_fallback_dimensions(
+    df_raw: pd.DataFrame,
+    cardholders_path: Path | None,
+    merchants_path: Path | None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load dimension CSVs if present, synthesizing missing IDs for standalone custom CSV uploads."""
+    if cardholders_path and cardholders_path.exists():
+        cardholders = pd.read_csv(cardholders_path)
+    else:
+        cardholders = pd.DataFrame(columns=[
+            "card_id", "customer_id", "card_tier", "credit_limit",
+            "home_city", "home_country", "home_lat", "home_lon", "account_age_months",
+        ])
+
+    existing_cards = set(cardholders["card_id"].astype(str))
+    missing_cards = [c for c in df_raw["card_id"].astype(str).unique() if c not in existing_cards]
+    if missing_cards:
+        extra_cards = pd.DataFrame({
+            "card_id": missing_cards,
+            "customer_id": [f"CUST_{c}" for c in missing_cards],
+            "card_tier": df_raw.groupby("card_id")["card_tier"].first().reindex(missing_cards).fillna("CLASSIC").values
+            if "card_tier" in df_raw.columns else "CLASSIC",
+            "credit_limit": 10000.0,
+            "home_city": df_raw.groupby("card_id")["txn_city"].first().reindex(missing_cards).fillna("Unknown").values
+            if "txn_city" in df_raw.columns else "Unknown",
+            "home_country": df_raw.groupby("card_id")["txn_country"].first().reindex(missing_cards).fillna("US").values
+            if "txn_country" in df_raw.columns else "US",
+            "home_lat": 40.7128,
+            "home_lon": -74.0060,
+            "account_age_months": 24,
+        })
+        cardholders = pd.concat([cardholders, extra_cards], ignore_index=True)
+
+    if merchants_path and merchants_path.exists():
+        merchants = pd.read_csv(merchants_path)
+    else:
+        merchants = pd.DataFrame(columns=[
+            "merchant_id", "merchant_name", "mcc_code", "merchant_category",
+            "merchant_city", "merchant_country", "merchant_lat", "merchant_lon",
+            "is_high_risk_mcc", "cat_mean_amt", "cat_std_amt",
+        ])
+
+    existing_merch = set(merchants["merchant_id"].astype(str))
+    missing_merch = [m for m in df_raw["merchant_id"].astype(str).unique() if m not in existing_merch]
+    if missing_merch:
+        high_risk_cats = {
+            "Online Gaming & Betting", "Jewelry & Luxury Goods", "Electronics & Appliances",
+            "Airlines & Travel", "Crypto & Wire Transfers",
+        }
+        cats = (
+            df_raw.groupby("merchant_id")["merchant_category"].first().reindex(missing_merch).fillna("General Retail").values
+            if "merchant_category" in df_raw.columns else ["General Retail"] * len(missing_merch)
+        )
+        extra_merch = pd.DataFrame({
+            "merchant_id": missing_merch,
+            "merchant_name": [f"Merchant {m}" for m in missing_merch],
+            "mcc_code": "5999",
+            "merchant_category": cats,
+            "merchant_city": "Online",
+            "merchant_country": "US",
+            "merchant_lat": 40.7128,
+            "merchant_lon": -74.0060,
+            "is_high_risk_mcc": [1 if c in high_risk_cats else 0 for c in cats],
+            "cat_mean_amt": float(pd.to_numeric(df_raw["amount"], errors="coerce").median() or 120.0),
+            "cat_std_amt": float(pd.to_numeric(df_raw["amount"], errors="coerce").std() or 80.0),
+        })
+        merchants = pd.concat([merchants, extra_merch], ignore_index=True)
+
+    return cardholders, merchants
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Clean credit card transactions and score R1-R5 fraud rules.")
+    parser.add_argument("--input", type=Path, default=None, help="Optional path to a custom raw transactions CSV file.")
+    parser.add_argument("--cardholders", type=Path, default=None, help="Optional path to cardholders CSV.")
+    parser.add_argument("--merchants", type=Path, default=None, help="Optional path to merchants CSV.")
+    parser.add_argument("--rebuild-dashboard", action="store_true", help="Also rebuild HTML dashboard and PDF report.")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parent.parent
     raw_dir = root / "data" / "raw"
     proc_dir = root / "data" / "processed"
     proc_dir.mkdir(parents=True, exist_ok=True)
 
-    df_raw = pd.read_csv(raw_dir / "transactions_raw.csv")
-    cardholders = pd.read_csv(raw_dir / "cardholders.csv")
-    merchants = pd.read_csv(raw_dir / "merchants.csv")
+    input_csv = args.input if args.input else (raw_dir / "transactions_raw.csv")
+    ch_csv = args.cardholders if args.cardholders else (raw_dir / "cardholders.csv")
+    mc_csv = args.merchants if args.merchants else (raw_dir / "merchants.csv")
+
+    df_raw = pd.read_csv(input_csv)
+    cardholders, merchants = build_fallback_dimensions(df_raw, ch_csv, mc_csv)
 
     df_clean, audit = clean_transactions(df_raw, cardholders, merchants)
     df_scored = apply_fraud_rules_and_outliers(df_clean)
@@ -635,6 +758,12 @@ def main() -> None:
 
     export_warehouse_csvs(df_scored, cardholders, merchants, eval_df, root)
     build_dashboard_json(df_scored, eval_df, audit, proc_dir / "dashboard_summary.json")
+
+    if args.rebuild_dashboard:
+        import build_html_dashboard
+        import build_pdf_report
+        build_html_dashboard.main()
+        build_pdf_report.main()
 
     print("=== DATA QUALITY AUDIT ===")
     for k, v in audit.items():
