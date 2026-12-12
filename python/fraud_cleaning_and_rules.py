@@ -144,7 +144,11 @@ def clean_transactions(
         cardholders[["card_id", "customer_id", "card_tier", "credit_limit", "home_city", "home_country"]],
         on="card_id",
         how="left",
+        suffixes=("_tx", ""),
     )
+    if "card_tier_tx" in df.columns:
+        df["card_tier"] = df["card_tier"].fillna(df["card_tier_tx"])
+        df.drop(columns=["card_tier_tx"], inplace=True)
     df["customer_id"] = df["customer_id"].fillna("CUST_" + df["card_id"].astype(str))
     df["card_tier"] = df["card_tier"].fillna("CLASSIC")
     df["credit_limit"] = df["credit_limit"].fillna(10000.0)
@@ -155,7 +159,14 @@ def clean_transactions(
         merchants[["merchant_id", "merchant_name", "mcc_code", "merchant_category", "is_high_risk_mcc", "cat_mean_amt", "cat_std_amt"]],
         on="merchant_id",
         how="left",
+        suffixes=("_tx", ""),
     )
+    if "merchant_category_tx" in df.columns:
+        df["merchant_category"] = df["merchant_category"].fillna(df["merchant_category_tx"])
+        df.drop(columns=["merchant_category_tx"], inplace=True)
+    if "is_high_risk_mcc_tx" in df.columns:
+        df["is_high_risk_mcc"] = df["is_high_risk_mcc"].fillna(df["is_high_risk_mcc_tx"])
+        df.drop(columns=["is_high_risk_mcc_tx"], inplace=True)
     high_risk_cats = {
         "Online Gaming & Betting", "Jewelry & Luxury Goods", "Electronics & Appliances",
         "Airlines & Travel", "Crypto & Wire Transfers",
@@ -674,7 +685,7 @@ def build_fallback_dimensions(
             "home_lon": -74.0060,
             "account_age_months": 24,
         })
-        cardholders = pd.concat([cardholders, extra_cards], ignore_index=True)
+        cardholders = extra_cards if cardholders.empty else pd.concat([cardholders, extra_cards], ignore_index=True)
 
     if merchants_path and merchants_path.exists():
         merchants = pd.read_csv(merchants_path)
@@ -709,7 +720,7 @@ def build_fallback_dimensions(
             "cat_mean_amt": float(pd.to_numeric(df_raw["amount"], errors="coerce").median() or 120.0),
             "cat_std_amt": float(pd.to_numeric(df_raw["amount"], errors="coerce").std() or 80.0),
         })
-        merchants = pd.concat([merchants, extra_merch], ignore_index=True)
+        merchants = extra_merch if merchants.empty else pd.concat([merchants, extra_merch], ignore_index=True)
 
     return cardholders, merchants
 
