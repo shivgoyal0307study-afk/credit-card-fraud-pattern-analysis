@@ -1,0 +1,42 @@
+table FACT_FRAUD_FLAGS
+
+	column flag_id
+		dataType: int64
+		isKey
+		summarizeBy: count
+		sourceColumn: flag_id
+
+	column transaction_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column rule_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column fraud_risk_score
+		dataType: int64
+		summarizeBy: average
+		sourceColumn: fraud_risk_score
+
+	column is_fraud
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+	partition FACT_FRAUD_FLAGS = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_fraud_flags.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"flag_id", Int64.Type}, {"transaction_id", type text}, {"rule_id", Int64.Type}, {"date_key", Int64.Type}, {"fraud_risk_score", Int64.Type}, {"is_fraud", Int64.Type}})
+			in
+				Typed

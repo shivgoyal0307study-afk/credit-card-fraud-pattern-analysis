@@ -1,0 +1,65 @@
+table DIM_MERCHANT
+
+	column merchant_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+	column merchant_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_name
+
+	column mcc_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: mcc_code
+
+	column merchant_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_category
+
+	column merchant_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_city
+
+	column merchant_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_country
+
+	column merchant_lat
+		dataType: double
+		summarizeBy: none
+		sourceColumn: merchant_lat
+
+	column merchant_lon
+		dataType: double
+		summarizeBy: none
+		sourceColumn: merchant_lon
+
+	column is_high_risk_mcc
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_high_risk_mcc
+
+	hierarchy 'Merchant Drill Hierarchy'
+		level Country
+			column: merchant_country
+		level Category
+			column: merchant_category
+		level Merchant
+			column: merchant_name
+
+	partition DIM_MERCHANT = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_merchant.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"merchant_id", type text}, {"merchant_name", type text}, {"mcc_code", type text}, {"merchant_category", type text}, {"merchant_city", type text}, {"merchant_country", type text}, {"merchant_lat", type number}, {"merchant_lon", type number}, {"is_high_risk_mcc", Int64.Type}})
+			in
+				Typed

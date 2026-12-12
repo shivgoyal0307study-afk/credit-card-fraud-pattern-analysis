@@ -1,0 +1,68 @@
+table DIM_CARDHOLDER
+
+	column card_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: card_id
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column card_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: card_tier
+
+	column credit_limit
+		dataType: double
+		formatString: \$#,0
+		summarizeBy: sum
+		sourceColumn: credit_limit
+
+	column home_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_city
+
+	column home_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: home_country
+
+	column home_lat
+		dataType: double
+		summarizeBy: none
+		sourceColumn: home_lat
+
+	column home_lon
+		dataType: double
+		summarizeBy: none
+		sourceColumn: home_lon
+
+	column account_age_months
+		dataType: int64
+		summarizeBy: average
+		sourceColumn: account_age_months
+
+	hierarchy 'Cardholder Geography'
+		level Country
+			column: home_country
+		level City
+			column: home_city
+		level Tier
+			column: card_tier
+		level Card
+			column: card_id
+
+	partition DIM_CARDHOLDER = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_cardholder.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"card_id", type text}, {"customer_id", type text}, {"card_tier", type text}, {"credit_limit", type number}, {"home_city", type text}, {"home_country", type text}, {"home_lat", type number}, {"home_lon", type number}, {"account_age_months", Int64.Type}})
+			in
+				Typed

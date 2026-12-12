@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table FACT_TRANSACTIONS
+ref table DIM_CARDHOLDER
+ref table DIM_MERCHANT
+ref table DIM_DATE
+ref table DIM_FRAUD_RULE
+ref table FACT_FRAUD_FLAGS
+ref table _Measures
+ref expression DataFolderPath

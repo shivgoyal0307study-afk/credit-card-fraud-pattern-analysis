@@ -1,0 +1,251 @@
+merchant_id,merchant_name,mcc_code,merchant_category,merchant_city,merchant_country,merchant_lat,merchant_lon,is_high_risk_mcc,cat_mean_amt,cat_std_amt
+MERCH_5001,Grocery_Merchant_001,5411,Grocery & Supermarkets,Dallas,US,32.7936,-96.8253,0,45.0,28.0
+MERCH_5002,Restaurants_Merchant_002,5812,Restaurants & Dining,Dallas,US,32.7584,-96.8064,0,55.0,35.0
+MERCH_5003,Fuel_Merchant_003,5541,Fuel & Service Stations,Miami,US,25.7288,-80.2206,0,48.0,20.0
+MERCH_5004,Pharmacy_Merchant_004,5912,Pharmacy & Health,Dallas,US,32.7316,-96.8563,0,38.0,24.0
+MERCH_5005,Department_Merchant_005,5311,Department Stores,Chicago,US,41.8862,-87.5785,0,110.0,75.0
+MERCH_5006,Airlines_Merchant_006,4511,Airlines & Travel,New York,US,40.7545,-73.9101,1,420.0,260.0
+MERCH_5007,Electronics_Merchant_007,5732,Electronics & Appliances,New York,US,40.7024,-74.058,1,360.0,250.0
+MERCH_5008,Jewelry_Merchant_008,5944,Jewelry & Luxury Goods,Chicago,US,41.906,-87.6251,1,580.0,390.0
+MERCH_5009,Crypto_Merchant_009,6051,Crypto & Wire Transfers,New York,US,40.7226,-74.0516,1,480.0,340.0
+MERCH_5010,Online_Merchant_010,7995,Online Gaming & Betting,San Francisco,US,37.789,-122.4112,1,190.0,140.0
+MERCH_5011,Grocery_Merchant_011,5411,Grocery & Supermarkets,Miami,US,25.7344,-80.1442,0,45.0,28.0
+MERCH_5012,Restaurants_Merchant_012,5812,Restaurants & Dining,Dallas,US,32.8587,-96.8414,0,55.0,35.0
+MERCH_5013,Fuel_Merchant_013,5541,Fuel & Service Stations,San Francisco,US,37.6598,-122.3927,0,48.0,20.0
+MERCH_5014,Pharmacy_Merchant_014,5912,Pharmacy & Health,Chicago,US,41.8033,-87.6508,0,38.0,24.0
+MERCH_5015,Department_Merchant_015,5311,Department Stores,Dallas,US,32.7681,-96.7634,0,110.0,75.0
+MERCH_5016,Airlines_Merchant_016,4511,Airlines & Travel,Chicago,US,41.8038,-87.6442,1,420.0,260.0
+MERCH_5017,Electronics_Merchant_017,5732,Electronics & Appliances,Chicago,US,41.9413,-87.6125,1,360.0,250.0
+MERCH_5018,Jewelry_Merchant_018,5944,Jewelry & Luxury Goods,Dallas,US,32.7296,-96.8159,1,580.0,390.0
+MERCH_5019,Crypto_Merchant_019,6051,Crypto & Wire Transfers,Miami,US,25.7903,-80.2285,1,480.0,340.0
+MERCH_5020,Online_Merchant_020,7995,Online Gaming & Betting,Chicago,US,41.8674,-87.6392,1,190.0,140.0
+MERCH_5021,Grocery_Merchant_021,5411,Grocery & Supermarkets,San Francisco,US,37.7065,-122.4465,0,45.0,28.0
+MERCH_5022,Restaurants_Merchant_022,5812,Restaurants & Dining,Miami,US,25.8173,-80.207,0,55.0,35.0
+MERCH_5023,Fuel_Merchant_023,5541,Fuel & Service Stations,Miami,US,25.7673,-80.1031,0,48.0,20.0
+MERCH_5024,Pharmacy_Merchant_024,5912,Pharmacy & Health,New York,US,40.7132,-73.9622,0,38.0,24.0
+MERCH_5025,Department_Merchant_025,5311,Department Stores,New York,US,40.7024,-74.0055,0,110.0,75.0
+MERCH_5026,Airlines_Merchant_026,4511,Airlines & Travel,New York,US,40.6818,-74.0141,1,420.0,260.0
+MERCH_5027,Electronics_Merchant_027,5732,Electronics & Appliances,Miami,US,25.7297,-80.1918,1,360.0,250.0
+MERCH_5028,Jewelry_Merchant_028,5944,Jewelry & Luxury Goods,New York,US,40.7411,-74.039,1,580.0,390.0
+MERCH_5029,Crypto_Merchant_029,6051,Crypto & Wire Transfers,Dallas,US,32.7796,-96.8036,1,480.0,340.0
+MERCH_5030,Online_Merchant_030,7995,Online Gaming & Betting,San Francisco,US,37.6946,-122.4343,1,190.0,140.0
+MERCH_5031,Grocery_Merchant_031,5411,Grocery & Supermarkets,Miami,US,25.8315,-80.1691,0,45.0,28.0
+MERCH_5032,Restaurants_Merchant_032,5812,Restaurants & Dining,New York,US,40.7578,-74.0544,0,55.0,35.0
+MERCH_5033,Fuel_Merchant_033,5541,Fuel & Service Stations,Chicago,US,41.9269,-87.6653,0,48.0,20.0
+MERCH_5034,Pharmacy_Merchant_034,5912,Pharmacy & Health,San Francisco,US,37.8135,-122.3901,0,38.0,24.0
+MERCH_5035,Department_Merchant_035,5311,Department Stores,New York,US,40.6997,-74.0455,0,110.0,75.0
+MERCH_5036,Airlines_Merchant_036,4511,Airlines & Travel,Chicago,US,41.9491,-87.6045,1,420.0,260.0
+MERCH_5037,Electronics_Merchant_037,5732,Electronics & Appliances,Chicago,US,41.8616,-87.6283,1,360.0,250.0
+MERCH_5038,Jewelry_Merchant_038,5944,Jewelry & Luxury Goods,Chicago,US,41.8847,-87.6138,1,580.0,390.0
+MERCH_5039,Crypto_Merchant_039,6051,Crypto & Wire Transfers,San Francisco,US,37.7436,-122.4781,1,480.0,340.0
+MERCH_5040,Online_Merchant_040,7995,Online Gaming & Betting,New York,US,40.7162,-74.0759,1,190.0,140.0
+MERCH_5041,Grocery_Merchant_041,5411,Grocery & Supermarkets,New York,US,40.6924,-73.9863,0,45.0,28.0
+MERCH_5042,Restaurants_Merchant_042,5812,Restaurants & Dining,New York,US,40.7921,-74.0838,0,55.0,35.0
+MERCH_5043,Fuel_Merchant_043,5541,Fuel & Service Stations,Chicago,US,41.8688,-87.6159,0,48.0,20.0
+MERCH_5044,Pharmacy_Merchant_044,5912,Pharmacy & Health,New York,US,40.6562,-73.9661,0,38.0,24.0
+MERCH_5045,Department_Merchant_045,5311,Department Stores,New York,US,40.7103,-74.0835,0,110.0,75.0
+MERCH_5046,Airlines_Merchant_046,4511,Airlines & Travel,San Francisco,US,37.7779,-122.3856,1,420.0,260.0
+MERCH_5047,Electronics_Merchant_047,5732,Electronics & Appliances,Dallas,US,32.8237,-96.7517,1,360.0,250.0
+MERCH_5048,Jewelry_Merchant_048,5944,Jewelry & Luxury Goods,Miami,US,25.7361,-80.128,1,580.0,390.0
+MERCH_5049,Crypto_Merchant_049,6051,Crypto & Wire Transfers,Chicago,US,41.8801,-87.6258,1,480.0,340.0
+MERCH_5050,Online_Merchant_050,7995,Online Gaming & Betting,Dallas,US,32.7795,-96.9022,1,190.0,140.0
+MERCH_5051,Grocery_Merchant_051,5411,Grocery & Supermarkets,Chicago,US,41.8235,-87.5647,0,45.0,28.0
+MERCH_5052,Restaurants_Merchant_052,5812,Restaurants & Dining,Miami,US,25.8251,-80.1577,0,55.0,35.0
+MERCH_5053,Fuel_Merchant_053,5541,Fuel & Service Stations,New York,US,40.6725,-74.0323,0,48.0,20.0
+MERCH_5054,Pharmacy_Merchant_054,5912,Pharmacy & Health,Chicago,US,41.9558,-87.6575,0,38.0,24.0
+MERCH_5055,Department_Merchant_055,5311,Department Stores,Chicago,US,41.9193,-87.5698,0,110.0,75.0
+MERCH_5056,Airlines_Merchant_056,4511,Airlines & Travel,Dallas,US,32.8431,-96.7555,1,420.0,260.0
+MERCH_5057,Electronics_Merchant_057,5732,Electronics & Appliances,Dallas,US,32.7788,-96.8801,1,360.0,250.0
+MERCH_5058,Jewelry_Merchant_058,5944,Jewelry & Luxury Goods,San Francisco,US,37.776,-122.3945,1,580.0,390.0
+MERCH_5059,Crypto_Merchant_059,6051,Crypto & Wire Transfers,Dallas,US,32.7762,-96.8042,1,480.0,340.0
+MERCH_5060,Online_Merchant_060,7995,Online Gaming & Betting,New York,US,40.6742,-74.0461,1,190.0,140.0
+MERCH_5061,Grocery_Merchant_061,5411,Grocery & Supermarkets,Dallas,US,32.8517,-96.7971,0,45.0,28.0
+MERCH_5062,Restaurants_Merchant_062,5812,Restaurants & Dining,Chicago,US,41.8894,-87.669,0,55.0,35.0
+MERCH_5063,Fuel_Merchant_063,5541,Fuel & Service Stations,New York,US,40.7832,-74.0672,0,48.0,20.0
+MERCH_5064,Pharmacy_Merchant_064,5912,Pharmacy & Health,Miami,US,25.7803,-80.1702,0,38.0,24.0
+MERCH_5065,Department_Merchant_065,5311,Department Stores,Miami,US,25.8274,-80.1104,0,110.0,75.0
+MERCH_5066,Airlines_Merchant_066,4511,Airlines & Travel,Chicago,US,41.8688,-87.6029,1,420.0,260.0
+MERCH_5067,Electronics_Merchant_067,5732,Electronics & Appliances,Miami,US,25.7364,-80.181,1,360.0,250.0
+MERCH_5068,Jewelry_Merchant_068,5944,Jewelry & Luxury Goods,Dallas,US,32.8036,-96.7883,1,580.0,390.0
+MERCH_5069,Crypto_Merchant_069,6051,Crypto & Wire Transfers,Dallas,US,32.7582,-96.8152,1,480.0,340.0
+MERCH_5070,Online_Merchant_070,7995,Online Gaming & Betting,San Francisco,US,37.7412,-122.4069,1,190.0,140.0
+MERCH_5071,Grocery_Merchant_071,5411,Grocery & Supermarkets,Miami,US,25.8009,-80.2261,0,45.0,28.0
+MERCH_5072,Restaurants_Merchant_072,5812,Restaurants & Dining,Chicago,US,41.855,-87.5676,0,55.0,35.0
+MERCH_5073,Fuel_Merchant_073,5541,Fuel & Service Stations,Miami,US,25.7629,-80.1988,0,48.0,20.0
+MERCH_5074,Pharmacy_Merchant_074,5912,Pharmacy & Health,New York,US,40.7581,-73.9591,0,38.0,24.0
+MERCH_5075,Department_Merchant_075,5311,Department Stores,Chicago,US,41.8792,-87.6647,0,110.0,75.0
+MERCH_5076,Airlines_Merchant_076,4511,Airlines & Travel,Miami,US,25.8387,-80.1575,1,420.0,260.0
+MERCH_5077,Electronics_Merchant_077,5732,Electronics & Appliances,Chicago,US,41.9351,-87.6512,1,360.0,250.0
+MERCH_5078,Jewelry_Merchant_078,5944,Jewelry & Luxury Goods,Dallas,US,32.8331,-96.7379,1,580.0,390.0
+MERCH_5079,Crypto_Merchant_079,6051,Crypto & Wire Transfers,Chicago,US,41.9014,-87.5985,1,480.0,340.0
+MERCH_5080,Online_Merchant_080,7995,Online Gaming & Betting,Chicago,US,41.9827,-87.6595,1,190.0,140.0
+MERCH_5081,Grocery_Merchant_081,5411,Grocery & Supermarkets,Dallas,US,32.7774,-96.8467,0,45.0,28.0
+MERCH_5082,Restaurants_Merchant_082,5812,Restaurants & Dining,Miami,US,25.7569,-80.1917,0,55.0,35.0
+MERCH_5083,Fuel_Merchant_083,5541,Fuel & Service Stations,San Francisco,US,37.7874,-122.3811,0,48.0,20.0
+MERCH_5084,Pharmacy_Merchant_084,5912,Pharmacy & Health,Dallas,US,32.7862,-96.8187,0,38.0,24.0
+MERCH_5085,Department_Merchant_085,5311,Department Stores,San Francisco,US,37.7747,-122.4107,0,110.0,75.0
+MERCH_5086,Airlines_Merchant_086,4511,Airlines & Travel,Chicago,US,41.9225,-87.6189,1,420.0,260.0
+MERCH_5087,Electronics_Merchant_087,5732,Electronics & Appliances,New York,US,40.6903,-73.9994,1,360.0,250.0
+MERCH_5088,Jewelry_Merchant_088,5944,Jewelry & Luxury Goods,San Francisco,US,37.8199,-122.3675,1,580.0,390.0
+MERCH_5089,Crypto_Merchant_089,6051,Crypto & Wire Transfers,New York,US,40.718,-73.9755,1,480.0,340.0
+MERCH_5090,Online_Merchant_090,7995,Online Gaming & Betting,Chicago,US,41.8199,-87.6126,1,190.0,140.0
+MERCH_5091,Grocery_Merchant_091,5411,Grocery & Supermarkets,San Francisco,US,37.7724,-122.2982,0,45.0,28.0
+MERCH_5092,Restaurants_Merchant_092,5812,Restaurants & Dining,Chicago,US,41.8902,-87.6644,0,55.0,35.0
+MERCH_5093,Fuel_Merchant_093,5541,Fuel & Service Stations,New York,US,40.6921,-74.0444,0,48.0,20.0
+MERCH_5094,Pharmacy_Merchant_094,5912,Pharmacy & Health,Miami,US,25.8458,-80.1491,0,38.0,24.0
+MERCH_5095,Department_Merchant_095,5311,Department Stores,Dallas,US,32.761,-96.8094,0,110.0,75.0
+MERCH_5096,Airlines_Merchant_096,4511,Airlines & Travel,Dallas,US,32.8384,-96.7847,1,420.0,260.0
+MERCH_5097,Electronics_Merchant_097,5732,Electronics & Appliances,New York,US,40.8096,-73.9987,1,360.0,250.0
+MERCH_5098,Jewelry_Merchant_098,5944,Jewelry & Luxury Goods,Chicago,US,41.8918,-87.5863,1,580.0,390.0
+MERCH_5099,Crypto_Merchant_099,6051,Crypto & Wire Transfers,Chicago,US,41.908,-87.6467,1,480.0,340.0
+MERCH_5100,Online_Merchant_100,7995,Online Gaming & Betting,New York,US,40.6636,-73.9948,1,190.0,140.0
+MERCH_5101,Grocery_Merchant_101,5411,Grocery & Supermarkets,New York,US,40.6869,-74.0351,0,45.0,28.0
+MERCH_5102,Restaurants_Merchant_102,5812,Restaurants & Dining,Miami,US,25.8105,-80.2101,0,55.0,35.0
+MERCH_5103,Fuel_Merchant_103,5541,Fuel & Service Stations,San Francisco,US,37.76,-122.422,0,48.0,20.0
+MERCH_5104,Pharmacy_Merchant_104,5912,Pharmacy & Health,San Francisco,US,37.712,-122.441,0,38.0,24.0
+MERCH_5105,Department_Merchant_105,5311,Department Stores,Dallas,US,32.7856,-96.7507,0,110.0,75.0
+MERCH_5106,Airlines_Merchant_106,4511,Airlines & Travel,San Francisco,US,37.8485,-122.3589,1,420.0,260.0
+MERCH_5107,Electronics_Merchant_107,5732,Electronics & Appliances,Dallas,US,32.7708,-96.8219,1,360.0,250.0
+MERCH_5108,Jewelry_Merchant_108,5944,Jewelry & Luxury Goods,San Francisco,US,37.7756,-122.396,1,580.0,390.0
+MERCH_5109,Crypto_Merchant_109,6051,Crypto & Wire Transfers,San Francisco,US,37.7998,-122.4242,1,480.0,340.0
+MERCH_5110,Online_Merchant_110,7995,Online Gaming & Betting,New York,US,40.7443,-73.9556,1,190.0,140.0
+MERCH_5111,Grocery_Merchant_111,5411,Grocery & Supermarkets,Miami,US,25.7604,-80.2252,0,45.0,28.0
+MERCH_5112,Restaurants_Merchant_112,5812,Restaurants & Dining,San Francisco,US,37.7406,-122.4466,0,55.0,35.0
+MERCH_5113,Fuel_Merchant_113,5541,Fuel & Service Stations,New York,US,40.7336,-74.0626,0,48.0,20.0
+MERCH_5114,Pharmacy_Merchant_114,5912,Pharmacy & Health,Dallas,US,32.7565,-96.7873,0,38.0,24.0
+MERCH_5115,Department_Merchant_115,5311,Department Stores,San Francisco,US,37.7923,-122.4317,0,110.0,75.0
+MERCH_5116,Airlines_Merchant_116,4511,Airlines & Travel,New York,US,40.6839,-74.0039,1,420.0,260.0
+MERCH_5117,Electronics_Merchant_117,5732,Electronics & Appliances,Chicago,US,41.8442,-87.6395,1,360.0,250.0
+MERCH_5118,Jewelry_Merchant_118,5944,Jewelry & Luxury Goods,New York,US,40.7315,-74.0365,1,580.0,390.0
+MERCH_5119,Crypto_Merchant_119,6051,Crypto & Wire Transfers,San Francisco,US,37.7134,-122.4361,1,480.0,340.0
+MERCH_5120,Online_Merchant_120,7995,Online Gaming & Betting,San Francisco,US,37.7222,-122.4333,1,190.0,140.0
+MERCH_5121,Grocery_Merchant_121,5411,Grocery & Supermarkets,Dallas,US,32.7216,-96.8083,0,45.0,28.0
+MERCH_5122,Restaurants_Merchant_122,5812,Restaurants & Dining,Dallas,US,32.862,-96.7807,0,55.0,35.0
+MERCH_5123,Fuel_Merchant_123,5541,Fuel & Service Stations,Dallas,US,32.7704,-96.7798,0,48.0,20.0
+MERCH_5124,Pharmacy_Merchant_124,5912,Pharmacy & Health,San Francisco,US,37.8427,-122.4406,0,38.0,24.0
+MERCH_5125,Department_Merchant_125,5311,Department Stores,San Francisco,US,37.7197,-122.4153,0,110.0,75.0
+MERCH_5126,Airlines_Merchant_126,4511,Airlines & Travel,Miami,US,25.7055,-80.2104,1,420.0,260.0
+MERCH_5127,Electronics_Merchant_127,5732,Electronics & Appliances,New York,US,40.7558,-74.0263,1,360.0,250.0
+MERCH_5128,Jewelry_Merchant_128,5944,Jewelry & Luxury Goods,New York,US,40.7287,-74.0702,1,580.0,390.0
+MERCH_5129,Crypto_Merchant_129,6051,Crypto & Wire Transfers,Miami,US,25.7136,-80.2088,1,480.0,340.0
+MERCH_5130,Online_Merchant_130,7995,Online Gaming & Betting,San Francisco,US,37.8633,-122.3821,1,190.0,140.0
+MERCH_5131,Grocery_Merchant_131,5411,Grocery & Supermarkets,San Francisco,US,37.9029,-122.456,0,45.0,28.0
+MERCH_5132,Restaurants_Merchant_132,5812,Restaurants & Dining,Miami,US,25.8083,-80.2531,0,55.0,35.0
+MERCH_5133,Fuel_Merchant_133,5541,Fuel & Service Stations,Dallas,US,32.7228,-96.7867,0,48.0,20.0
+MERCH_5134,Pharmacy_Merchant_134,5912,Pharmacy & Health,New York,US,40.715,-74.0183,0,38.0,24.0
+MERCH_5135,Department_Merchant_135,5311,Department Stores,San Francisco,US,37.7522,-122.4063,0,110.0,75.0
+MERCH_5136,Airlines_Merchant_136,4511,Airlines & Travel,Miami,US,25.7945,-80.2511,1,420.0,260.0
+MERCH_5137,Electronics_Merchant_137,5732,Electronics & Appliances,San Francisco,US,37.7771,-122.3942,1,360.0,250.0
+MERCH_5138,Jewelry_Merchant_138,5944,Jewelry & Luxury Goods,Chicago,US,41.9349,-87.6384,1,580.0,390.0
+MERCH_5139,Crypto_Merchant_139,6051,Crypto & Wire Transfers,San Francisco,US,37.74,-122.4062,1,480.0,340.0
+MERCH_5140,Online_Merchant_140,7995,Online Gaming & Betting,Chicago,US,41.8662,-87.6408,1,190.0,140.0
+MERCH_5141,Grocery_Merchant_141,5411,Grocery & Supermarkets,Dallas,US,32.7988,-96.8195,0,45.0,28.0
+MERCH_5142,Restaurants_Merchant_142,5812,Restaurants & Dining,Chicago,US,41.8472,-87.6125,0,55.0,35.0
+MERCH_5143,Fuel_Merchant_143,5541,Fuel & Service Stations,Miami,US,25.7376,-80.2379,0,48.0,20.0
+MERCH_5144,Pharmacy_Merchant_144,5912,Pharmacy & Health,Chicago,US,41.9262,-87.6474,0,38.0,24.0
+MERCH_5145,Department_Merchant_145,5311,Department Stores,New York,US,40.7109,-74.0298,0,110.0,75.0
+MERCH_5146,Airlines_Merchant_146,4511,Airlines & Travel,Dallas,US,32.7606,-96.7931,1,420.0,260.0
+MERCH_5147,Electronics_Merchant_147,5732,Electronics & Appliances,Miami,US,25.7445,-80.2322,1,360.0,250.0
+MERCH_5148,Jewelry_Merchant_148,5944,Jewelry & Luxury Goods,Chicago,US,41.8319,-87.6274,1,580.0,390.0
+MERCH_5149,Crypto_Merchant_149,6051,Crypto & Wire Transfers,Chicago,US,41.821,-87.5994,1,480.0,340.0
+MERCH_5150,Online_Merchant_150,7995,Online Gaming & Betting,Chicago,US,41.9087,-87.5908,1,190.0,140.0
+MERCH_5151,Grocery_Merchant_151,5411,Grocery & Supermarkets,Chicago,US,41.9036,-87.5424,0,45.0,28.0
+MERCH_5152,Restaurants_Merchant_152,5812,Restaurants & Dining,New York,US,40.7007,-74.0478,0,55.0,35.0
+MERCH_5153,Fuel_Merchant_153,5541,Fuel & Service Stations,San Francisco,US,37.8451,-122.3486,0,48.0,20.0
+MERCH_5154,Pharmacy_Merchant_154,5912,Pharmacy & Health,Miami,US,25.7247,-80.2209,0,38.0,24.0
+MERCH_5155,Department_Merchant_155,5311,Department Stores,Miami,US,25.8107,-80.2433,0,110.0,75.0
+MERCH_5156,Airlines_Merchant_156,4511,Airlines & Travel,San Francisco,US,37.6962,-122.3327,1,420.0,260.0
+MERCH_5157,Electronics_Merchant_157,5732,Electronics & Appliances,Dallas,US,32.7949,-96.8052,1,360.0,250.0
+MERCH_5158,Jewelry_Merchant_158,5944,Jewelry & Luxury Goods,New York,US,40.7314,-74.0666,1,580.0,390.0
+MERCH_5159,Crypto_Merchant_159,6051,Crypto & Wire Transfers,Dallas,US,32.7809,-96.8878,1,480.0,340.0
+MERCH_5160,Online_Merchant_160,7995,Online Gaming & Betting,Chicago,US,41.866,-87.6444,1,190.0,140.0
+MERCH_5161,Grocery_Merchant_161,5411,Grocery & Supermarkets,Miami,US,25.7397,-80.2316,0,45.0,28.0
+MERCH_5162,Restaurants_Merchant_162,5812,Restaurants & Dining,San Francisco,US,37.702,-122.4136,0,55.0,35.0
+MERCH_5163,Fuel_Merchant_163,5541,Fuel & Service Stations,Chicago,US,41.8231,-87.6273,0,48.0,20.0
+MERCH_5164,Pharmacy_Merchant_164,5912,Pharmacy & Health,Chicago,US,41.8663,-87.6482,0,38.0,24.0
+MERCH_5165,Department_Merchant_165,5311,Department Stores,Chicago,US,41.9054,-87.6791,0,110.0,75.0
+MERCH_5166,Airlines_Merchant_166,4511,Airlines & Travel,Dallas,US,32.7792,-96.8293,1,420.0,260.0
+MERCH_5167,Electronics_Merchant_167,5732,Electronics & Appliances,San Francisco,US,37.821,-122.3981,1,360.0,250.0
+MERCH_5168,Jewelry_Merchant_168,5944,Jewelry & Luxury Goods,Dallas,US,32.8219,-96.7838,1,580.0,390.0
+MERCH_5169,Crypto_Merchant_169,6051,Crypto & Wire Transfers,Miami,US,25.6905,-80.2045,1,480.0,340.0
+MERCH_5170,Online_Merchant_170,7995,Online Gaming & Betting,New York,US,40.7038,-73.9571,1,190.0,140.0
+MERCH_5171,Grocery_Merchant_171,5411,Grocery & Supermarkets,Dallas,US,32.7873,-96.788,0,45.0,28.0
+MERCH_5172,Restaurants_Merchant_172,5812,Restaurants & Dining,New York,US,40.7591,-74.0113,0,55.0,35.0
+MERCH_5173,Fuel_Merchant_173,5541,Fuel & Service Stations,Chicago,US,41.8099,-87.6944,0,48.0,20.0
+MERCH_5174,Pharmacy_Merchant_174,5912,Pharmacy & Health,New York,US,40.6215,-73.9746,0,38.0,24.0
+MERCH_5175,Department_Merchant_175,5311,Department Stores,Miami,US,25.7976,-80.2189,0,110.0,75.0
+MERCH_5176,Airlines_Merchant_176,4511,Airlines & Travel,Miami,US,25.7392,-80.1966,1,420.0,260.0
+MERCH_5177,Electronics_Merchant_177,5732,Electronics & Appliances,Miami,US,25.8295,-80.16,1,360.0,250.0
+MERCH_5178,Jewelry_Merchant_178,5944,Jewelry & Luxury Goods,Dallas,US,32.7899,-96.7436,1,580.0,390.0
+MERCH_5179,Crypto_Merchant_179,6051,Crypto & Wire Transfers,Chicago,US,41.8625,-87.635,1,480.0,340.0
+MERCH_5180,Online_Merchant_180,7995,Online Gaming & Betting,Chicago,US,41.839,-87.6368,1,190.0,140.0
+MERCH_5181,Grocery_Merchant_181,5411,Grocery & Supermarkets,Dallas,US,32.8177,-96.7753,0,45.0,28.0
+MERCH_5182,Restaurants_Merchant_182,5812,Restaurants & Dining,New York,US,40.77,-74.0712,0,55.0,35.0
+MERCH_5183,Fuel_Merchant_183,5541,Fuel & Service Stations,Chicago,US,41.8152,-87.6777,0,48.0,20.0
+MERCH_5184,Pharmacy_Merchant_184,5912,Pharmacy & Health,Miami,US,25.7369,-80.1395,0,38.0,24.0
+MERCH_5185,Department_Merchant_185,5311,Department Stores,San Francisco,US,37.7651,-122.4511,0,110.0,75.0
+MERCH_5186,Airlines_Merchant_186,4511,Airlines & Travel,New York,US,40.6578,-73.9607,1,420.0,260.0
+MERCH_5187,Electronics_Merchant_187,5732,Electronics & Appliances,New York,US,40.7669,-73.9901,1,360.0,250.0
+MERCH_5188,Jewelry_Merchant_188,5944,Jewelry & Luxury Goods,San Francisco,US,37.6692,-122.4692,1,580.0,390.0
+MERCH_5189,Crypto_Merchant_189,6051,Crypto & Wire Transfers,New York,US,40.698,-74.0284,1,480.0,340.0
+MERCH_5190,Online_Merchant_190,7995,Online Gaming & Betting,Dallas,US,32.7326,-96.7591,1,190.0,140.0
+MERCH_5191,Grocery_Merchant_191,5411,Grocery & Supermarkets,London,UK,51.5274,-0.1531,0,45.0,28.0
+MERCH_5192,Restaurants_Merchant_192,5812,Restaurants & Dining,Singapore,SG,1.3592,103.7663,0,55.0,35.0
+MERCH_5193,Fuel_Merchant_193,5541,Fuel & Service Stations,Lagos,NG,6.4233,3.3165,0,48.0,20.0
+MERCH_5194,Pharmacy_Merchant_194,5912,Pharmacy & Health,Toronto,CA,43.6403,-79.2882,0,38.0,24.0
+MERCH_5195,Department_Merchant_195,5311,Department Stores,Lagos,NG,6.4747,3.3879,0,110.0,75.0
+MERCH_5196,Airlines_Merchant_196,4511,Airlines & Travel,London,UK,51.5782,-0.1197,1,420.0,260.0
+MERCH_5197,Electronics_Merchant_197,5732,Electronics & Appliances,Singapore,SG,1.3386,103.7994,1,360.0,250.0
+MERCH_5198,Jewelry_Merchant_198,5944,Jewelry & Luxury Goods,Singapore,SG,1.3554,103.7935,1,580.0,390.0
+MERCH_5199,Crypto_Merchant_199,6051,Crypto & Wire Transfers,Singapore,SG,1.2878,103.8554,1,480.0,340.0
+MERCH_5200,Online_Merchant_200,7995,Online Gaming & Betting,Singapore,SG,1.3537,103.8112,1,190.0,140.0
+MERCH_5201,Grocery_Merchant_201,5411,Grocery & Supermarkets,Lagos,NG,6.4852,3.4271,0,45.0,28.0
+MERCH_5202,Restaurants_Merchant_202,5812,Restaurants & Dining,Lagos,NG,6.5161,3.3903,0,55.0,35.0
+MERCH_5203,Fuel_Merchant_203,5541,Fuel & Service Stations,Singapore,SG,1.3509,103.7649,0,48.0,20.0
+MERCH_5204,Pharmacy_Merchant_204,5912,Pharmacy & Health,London,UK,51.5114,-0.113,0,38.0,24.0
+MERCH_5205,Department_Merchant_205,5311,Department Stores,Lagos,NG,6.4883,3.3655,0,110.0,75.0
+MERCH_5206,Airlines_Merchant_206,4511,Airlines & Travel,Singapore,SG,1.3736,103.8113,1,420.0,260.0
+MERCH_5207,Electronics_Merchant_207,5732,Electronics & Appliances,Lagos,NG,6.6005,3.3412,1,360.0,250.0
+MERCH_5208,Jewelry_Merchant_208,5944,Jewelry & Luxury Goods,Toronto,CA,43.6964,-79.4294,1,580.0,390.0
+MERCH_5209,Crypto_Merchant_209,6051,Crypto & Wire Transfers,Lagos,NG,6.5527,3.3588,1,480.0,340.0
+MERCH_5210,Online_Merchant_210,7995,Online Gaming & Betting,Singapore,SG,1.3034,103.741,1,190.0,140.0
+MERCH_5211,Grocery_Merchant_211,5411,Grocery & Supermarkets,London,UK,51.5284,-0.1709,0,45.0,28.0
+MERCH_5212,Restaurants_Merchant_212,5812,Restaurants & Dining,Toronto,CA,43.6571,-79.4423,0,55.0,35.0
+MERCH_5213,Fuel_Merchant_213,5541,Fuel & Service Stations,Singapore,SG,1.3062,103.8167,0,48.0,20.0
+MERCH_5214,Pharmacy_Merchant_214,5912,Pharmacy & Health,London,UK,51.4874,-0.1754,0,38.0,24.0
+MERCH_5215,Department_Merchant_215,5311,Department Stores,Toronto,CA,43.6158,-79.4358,0,110.0,75.0
+MERCH_5216,Airlines_Merchant_216,4511,Airlines & Travel,Lagos,NG,6.5677,3.3648,1,420.0,260.0
+MERCH_5217,Electronics_Merchant_217,5732,Electronics & Appliances,London,UK,51.4825,-0.0912,1,360.0,250.0
+MERCH_5218,Jewelry_Merchant_218,5944,Jewelry & Luxury Goods,Singapore,SG,1.3216,103.8797,1,580.0,390.0
+MERCH_5219,Crypto_Merchant_219,6051,Crypto & Wire Transfers,Toronto,CA,43.6733,-79.3417,1,480.0,340.0
+MERCH_5220,Online_Merchant_220,7995,Online Gaming & Betting,Toronto,CA,43.6712,-79.4382,1,190.0,140.0
+MERCH_5221,Grocery_Merchant_221,5411,Grocery & Supermarkets,Toronto,CA,43.7,-79.4154,0,45.0,28.0
+MERCH_5222,Restaurants_Merchant_222,5812,Restaurants & Dining,Frankfurt,DE,50.1499,8.6649,0,55.0,35.0
+MERCH_5223,Fuel_Merchant_223,5541,Fuel & Service Stations,Singapore,SG,1.2967,103.7955,0,48.0,20.0
+MERCH_5224,Pharmacy_Merchant_224,5912,Pharmacy & Health,London,UK,51.4724,-0.1188,0,38.0,24.0
+MERCH_5225,Department_Merchant_225,5311,Department Stores,Lagos,NG,6.5429,3.3596,0,110.0,75.0
+MERCH_5226,Airlines_Merchant_226,4511,Airlines & Travel,Toronto,CA,43.616,-79.3759,1,420.0,260.0
+MERCH_5227,Electronics_Merchant_227,5732,Electronics & Appliances,Toronto,CA,43.6963,-79.3878,1,360.0,250.0
+MERCH_5228,Jewelry_Merchant_228,5944,Jewelry & Luxury Goods,Frankfurt,DE,50.0979,8.7006,1,580.0,390.0
+MERCH_5229,Crypto_Merchant_229,6051,Crypto & Wire Transfers,Frankfurt,DE,50.0446,8.6396,1,480.0,340.0
+MERCH_5230,Online_Merchant_230,7995,Online Gaming & Betting,London,UK,51.5497,-0.1244,1,190.0,140.0
+MERCH_5231,Grocery_Merchant_231,5411,Grocery & Supermarkets,Lagos,NG,6.5385,3.3568,0,45.0,28.0
+MERCH_5232,Restaurants_Merchant_232,5812,Restaurants & Dining,Toronto,CA,43.6182,-79.429,0,55.0,35.0
+MERCH_5233,Fuel_Merchant_233,5541,Fuel & Service Stations,London,UK,51.4288,-0.1613,0,48.0,20.0
+MERCH_5234,Pharmacy_Merchant_234,5912,Pharmacy & Health,Lagos,NG,6.5292,3.4423,0,38.0,24.0
+MERCH_5235,Department_Merchant_235,5311,Department Stores,Frankfurt,DE,50.0771,8.7433,0,110.0,75.0
+MERCH_5236,Airlines_Merchant_236,4511,Airlines & Travel,Singapore,SG,1.2979,103.8304,1,420.0,260.0
+MERCH_5237,Electronics_Merchant_237,5732,Electronics & Appliances,London,UK,51.4722,-0.0999,1,360.0,250.0
+MERCH_5238,Jewelry_Merchant_238,5944,Jewelry & Luxury Goods,Toronto,CA,43.6326,-79.3554,1,580.0,390.0
+MERCH_5239,Crypto_Merchant_239,6051,Crypto & Wire Transfers,Toronto,CA,43.6666,-79.3997,1,480.0,340.0
+MERCH_5240,Online_Merchant_240,7995,Online Gaming & Betting,Lagos,NG,6.5704,3.3774,1,190.0,140.0
+MERCH_5241,Grocery_Merchant_241,5411,Grocery & Supermarkets,London,UK,51.5277,-0.1329,0,45.0,28.0
+MERCH_5242,Restaurants_Merchant_242,5812,Restaurants & Dining,London,UK,51.5389,-0.096,0,55.0,35.0
+MERCH_5243,Fuel_Merchant_243,5541,Fuel & Service Stations,Singapore,SG,1.2604,103.7805,0,48.0,20.0
+MERCH_5244,Pharmacy_Merchant_244,5912,Pharmacy & Health,Singapore,SG,1.4075,103.7696,0,38.0,24.0
+MERCH_5245,Department_Merchant_245,5311,Department Stores,Singapore,SG,1.3804,103.7908,0,110.0,75.0
+MERCH_5246,Airlines_Merchant_246,4511,Airlines & Travel,Lagos,NG,6.4446,3.3564,1,420.0,260.0
+MERCH_5247,Electronics_Merchant_247,5732,Electronics & Appliances,Frankfurt,DE,50.0764,8.6503,1,360.0,250.0
+MERCH_5248,Jewelry_Merchant_248,5944,Jewelry & Luxury Goods,Lagos,NG,6.4845,3.4278,1,580.0,390.0
+MERCH_5249,Crypto_Merchant_249,6051,Crypto & Wire Transfers,Frankfurt,DE,50.0859,8.7386,1,480.0,340.0
+MERCH_5250,Online_Merchant_250,7995,Online Gaming & Betting,London,UK,51.5306,-0.1646,1,190.0,140.0

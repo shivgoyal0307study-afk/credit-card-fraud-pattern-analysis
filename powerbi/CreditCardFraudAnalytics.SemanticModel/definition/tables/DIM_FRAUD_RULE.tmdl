@@ -1,0 +1,37 @@
+table DIM_FRAUD_RULE
+
+	column rule_id
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column rule_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_code
+
+	column rule_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rule_name
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+
+	column weight_score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: weight_score
+
+	partition DIM_FRAUD_RULE = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_fraud_rule.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"rule_id", Int64.Type}, {"rule_code", type text}, {"rule_name", type text}, {"severity", type text}, {"weight_score", Int64.Type}})
+			in
+				Typed

@@ -1,0 +1,18 @@
+{
+  "raw_row_count": 50395,
+  "raw_fraud_count": 806,
+  "channel_casing_whitespace_fixed": 200,
+  "midnight_24h_timestamps_fixed": 45,
+  "invalid_timestamps_dropped": 0,
+  "missing_amounts_dropped": 35,
+  "non_positive_amounts_dropped": 25,
+  "exact_duplicate_ids_removed": 179,
+  "near_duplicate_double_taps_removed": 118,
+  "clean_row_count": 50038,
+  "clean_fraud_count": 800,
+  "clean_legit_count": 49238,
+  "fraud_rate_pct": 1.5988,
+  "imbalance_ratio": 61.55,
+  "midnight_edge_txn_count": 847,
+  "midnight_edge_fraud_count": 208
+}

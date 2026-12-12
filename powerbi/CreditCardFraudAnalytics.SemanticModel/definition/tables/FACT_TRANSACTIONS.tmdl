@@ -1,0 +1,222 @@
+table FACT_TRANSACTIONS
+
+	column transaction_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+	column card_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: card_id
+
+	column merchant_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant_id
+
+	column txn_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: txn_date
+
+	column txn_ts
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: txn_ts
+
+	column txn_hour
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: txn_hour
+
+	column amount
+		dataType: double
+		formatString: \$#,0.00
+		summarizeBy: sum
+		sourceColumn: amount
+
+	column currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency
+
+	column channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel
+
+	column is_card_not_present
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_card_not_present
+
+	column txn_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: txn_city
+
+	column txn_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: txn_country
+
+	column txn_lat
+		dataType: double
+		summarizeBy: none
+		sourceColumn: txn_lat
+
+	column txn_lon
+		dataType: double
+		summarizeBy: none
+		sourceColumn: txn_lon
+
+	column is_midnight_edge_window
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_midnight_edge_window
+
+	column was_midnight_24h_fixed
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: was_midnight_24h_fixed
+
+	column txn_count_10m
+		dataType: int64
+		summarizeBy: max
+		sourceColumn: txn_count_10m
+
+	column txn_count_1h
+		dataType: int64
+		summarizeBy: max
+		sourceColumn: txn_count_1h
+
+	column amt_sum_1h
+		dataType: double
+		formatString: \$#,0.00
+		summarizeBy: max
+		sourceColumn: amt_sum_1h
+
+	column dist_from_prev_km
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: max
+		sourceColumn: dist_from_prev_km
+
+	column mins_since_prev_txn
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: average
+		sourceColumn: mins_since_prev_txn
+
+	column amount_zscore_card
+		dataType: double
+		formatString: 0.00
+		summarizeBy: max
+		sourceColumn: amount_zscore_card
+
+	column amount_mod_zscore_mcc
+		dataType: double
+		formatString: 0.00
+		summarizeBy: max
+		sourceColumn: amount_mod_zscore_mcc
+
+	column rule_r1_amount_outlier
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rule_r1_amount_outlier
+
+	column rule_r2_velocity_burst
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rule_r2_velocity_burst
+
+	column rule_r3_geo_velocity
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rule_r3_geo_velocity
+
+	column rule_r4_midnight_cnp
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rule_r4_midnight_cnp
+
+	column rule_r5_card_testing
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rule_r5_card_testing
+
+	column rules_triggered_count
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rules_triggered_count
+
+	column is_flagged_any_rule
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_flagged_any_rule
+
+	column is_flagged_multi_rule
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_flagged_multi_rule
+
+	column fraud_risk_score
+		dataType: int64
+		summarizeBy: average
+		sourceColumn: fraud_risk_score
+
+	column triggered_rules_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: triggered_rules_label
+
+	column is_fraud
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+	column fraud_scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fraud_scenario
+
+	column flag_outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: flag_outcome
+
+	column date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: date_key
+
+	partition FACT_TRANSACTIONS = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_transactions.csv"), [Delimiter=",", Columns=37, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {
+					{"transaction_id", type text}, {"card_id", type text}, {"merchant_id", type text},
+					{"txn_date", type date}, {"txn_ts", type datetime}, {"txn_hour", Int64.Type},
+					{"amount", type number}, {"currency", type text}, {"channel", type text},
+					{"is_card_not_present", Int64.Type}, {"txn_city", type text}, {"txn_country", type text},
+					{"txn_lat", type number}, {"txn_lon", type number},
+					{"is_midnight_edge_window", Int64.Type}, {"was_midnight_24h_fixed", Int64.Type},
+					{"txn_count_10m", Int64.Type}, {"txn_count_1h", Int64.Type}, {"amt_sum_1h", type number},
+					{"dist_from_prev_km", type number}, {"mins_since_prev_txn", type number},
+					{"amount_zscore_card", type number}, {"amount_mod_zscore_mcc", type number},
+					{"rule_r1_amount_outlier", Int64.Type}, {"rule_r2_velocity_burst", Int64.Type},
+					{"rule_r3_geo_velocity", Int64.Type}, {"rule_r4_midnight_cnp", Int64.Type},
+					{"rule_r5_card_testing", Int64.Type}, {"rules_triggered_count", Int64.Type},
+					{"is_flagged_any_rule", Int64.Type}, {"is_flagged_multi_rule", Int64.Type},
+					{"fraud_risk_score", Int64.Type}, {"triggered_rules_label", type text},
+					{"is_fraud", Int64.Type}, {"fraud_scenario", type text}, {"flag_outcome", type text},
+					{"date_key", Int64.Type}
+				})
+			in
+				Typed

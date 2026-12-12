@@ -1,0 +1,88 @@
+// ============================================================================
+// DAX Measures — Credit Card Transaction & Fraud Pattern Analysis
+// ============================================================================
+
+Total Transactions = COUNTROWS(FACT_TRANSACTIONS)
+
+Total Volume ($) = SUM(FACT_TRANSACTIONS[amount])
+
+Labelled Fraud Count =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[is_fraud] = 1
+)
+
+Labelled Fraud Rate % =
+DIVIDE([Labelled Fraud Count], [Total Transactions], 0)
+
+Flagged Transactions (Any Rule) =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[is_flagged_any_rule] = 1
+)
+
+Flagged Transactions (Multi Rule) =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[is_flagged_multi_rule] = 1
+)
+
+True Positives (TP) =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[flag_outcome] = "TP"
+)
+
+False Positives (FP) =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[flag_outcome] = "FP"
+)
+
+False Negatives (FN) =
+CALCULATE(
+    COUNTROWS(FACT_TRANSACTIONS),
+    FACT_TRANSACTIONS[flag_outcome] = "FN"
+)
+
+Precision =
+DIVIDE([True Positives (TP)], [Flagged Transactions (Any Rule)], 0)
+
+Recall =
+DIVIDE([True Positives (TP)], [Labelled Fraud Count], 0)
+
+F1 Score =
+VAR P = [Precision]
+VAR R = [Recall]
+RETURN
+    DIVIDE(2 * P * R, P + R, 0)
+
+Prevented Fraud Loss ($) =
+CALCULATE(
+    SUM(FACT_TRANSACTIONS[amount]),
+    FACT_TRANSACTIONS[flag_outcome] = "TP"
+)
+
+Missed Fraud Loss ($) =
+CALCULATE(
+    SUM(FACT_TRANSACTIONS[amount]),
+    FACT_TRANSACTIONS[flag_outcome] = "FN"
+)
+
+// Rule-level measures via bridge table FACT_FRAUD_FLAGS + DIM_FRAUD_RULE
+Rule Flagged Count = DISTINCTCOUNT(FACT_FRAUD_FLAGS[transaction_id])
+
+Rule True Positives =
+CALCULATE(
+    DISTINCTCOUNT(FACT_FRAUD_FLAGS[transaction_id]),
+    FACT_FRAUD_FLAGS[is_fraud] = 1
+)
+
+Rule Precision = DIVIDE([Rule True Positives], [Rule Flagged Count], 0)
+
+Rule Recall =
+DIVIDE(
+    [Rule True Positives],
+    CALCULATE([Labelled Fraud Count], ALL(DIM_FRAUD_RULE)),
+    0
+)

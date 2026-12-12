@@ -1,0 +1,8 @@
+rule_code,rule_name,total_transactions,labelled_fraud_count,flagged_count,true_positives,false_positives,false_negatives,true_negatives,precision,recall,f1_score,false_positive_rate,prevented_fraud_amount,missed_fraud_amount,false_alarm_amount
+R1,High-Amount Statistical Outlier (Z-Score/MAD),50038,800,867,333,534,467,48704,0.3841,0.4163,0.3995,0.010845,806637.79,297270.85,952015.1
+R2,Cross-Midnight Rapid Velocity Burst (10m/1h),50038,800,91,90,1,710,49237,0.989,0.1125,0.202,2e-05,52914.54,1050994.1,276.24
+R3,Impossible Geo-Velocity (>500 km in <=60m),50038,800,970,310,660,490,48578,0.3196,0.3875,0.3503,0.013404,315860.42,788048.22,176070.09
+R4,Midnight High-Value CNP at High-Risk MCC,50038,800,401,313,88,487,49150,0.7805,0.3912,0.5212,0.001787,451493.36,652415.28,73101.99
+R5,Card Testing Micro-Probe & Cashout Pair,50038,800,210,210,0,590,49238,1.0,0.2625,0.4158,0.0,120811.91,983096.73,0.0
+ANY_RULE,Combined Policy (>= 1 Rule Triggered),50038,800,2044,773,1271,27,47967,0.3782,0.9663,0.5436,0.025813,1086370.26,17538.38,1172540.33
+MULTI_RULE,High-Confidence Policy (>= 2 Rules Triggered),50038,800,392,380,12,420,49226,0.9694,0.475,0.6376,0.000244,551361.28,552547.36,28923.09

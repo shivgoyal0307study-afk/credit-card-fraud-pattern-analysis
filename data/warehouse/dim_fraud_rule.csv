@@ -1,0 +1,6 @@
+rule_id,rule_code,rule_name,severity,weight_score
+1,R1,High-Amount Statistical Outlier (Z-Score/MAD),MEDIUM,25
+2,R2,Cross-Midnight Rapid Velocity Burst (10m/1h),HIGH,40
+3,R3,Impossible Geo-Velocity (>500 km in <=60m),CRITICAL,45
+4,R4,Midnight High-Value CNP at High-Risk MCC,HIGH,35
+5,R5,Card Testing Micro-Probe & Cashout Pair,CRITICAL,45

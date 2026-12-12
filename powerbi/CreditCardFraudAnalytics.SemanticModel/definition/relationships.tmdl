@@ -1,0 +1,24 @@
+relationship rel_fact_date
+	fromColumn: FACT_TRANSACTIONS.date_key
+	toColumn: DIM_DATE.date_key
+
+relationship rel_fact_cardholder
+	fromColumn: FACT_TRANSACTIONS.card_id
+	toColumn: DIM_CARDHOLDER.card_id
+
+relationship rel_fact_merchant
+	fromColumn: FACT_TRANSACTIONS.merchant_id
+	toColumn: DIM_MERCHANT.merchant_id
+
+relationship rel_flags_fact
+	fromColumn: FACT_FRAUD_FLAGS.transaction_id
+	toColumn: FACT_TRANSACTIONS.transaction_id
+
+relationship rel_flags_rule
+	fromColumn: FACT_FRAUD_FLAGS.rule_id
+	toColumn: DIM_FRAUD_RULE.rule_id
+
+relationship rel_flags_date
+	isActive: false
+	fromColumn: FACT_FRAUD_FLAGS.date_key
+	toColumn: DIM_DATE.date_key
