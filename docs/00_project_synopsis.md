@@ -1,9 +1,11 @@
 # Project Synopsis: Credit Card Transaction and Fraud Pattern Analysis
 
 **Institution:** ABES Engineering College, Ghaziabad  
-**Submitted By:** Shiv Kumar (`2500320101073`, B.Tech CSE, Section `CSE-32`)  
+**Submitted By:** Shiv Goyal (`2500320101072`, B.Tech CSE, Section `CSE-32`)  
 **Domain:** Banking and Finance Data Analytics  
-**PDF Copy:** [reports/Project_Synopsis.pdf](../reports/Project_Synopsis.pdf)
+**PDF Copy:** [reports/Project_Synopsis.pdf](../reports/Project_Synopsis.pdf)  
+**GitHub Repository:** https://github.com/shivgoyal0307study-afk/credit-card-fraud-pattern-analysis/tree/main  
+**Live Dashboard:** https://ccfrauddetector.netlify.app/
 
 ---
 

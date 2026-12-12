@@ -1,0 +1,18 @@
+{
+  "name": "credit-card-fraud-pattern-analysis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Credit Card Transaction & Fraud Pattern Analysis interactive dashboard and analytics server",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"import('fs').then(fs => { if (!fs.existsSync('dashboard_preview/index.html')) process.exit(1); console.log('Build verified'); })\"",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pdfkit": "^0.21.0"
+  }
+}
